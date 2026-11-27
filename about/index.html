@@ -6,47 +6,70 @@
 <title>About Jaap Harmsma</title>
 <meta name="description" content="About Jaap Harmsma: builder of multi-agent AI systems, running a self-hosted homelab, and co-founder of Climate Cooperative.">
 <link rel="canonical" href="https://jaapharmsma.nl/about/">
+<script>try{var t=localStorage.getItem("thema");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="/style.css">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="About Jaap Harmsma">
+<meta property="og:description" content="About Jaap Harmsma: builder of multi-agent AI systems, running a self-hosted homelab, and co-founder of Climate Cooperative.">
 <meta property="og:url" content="https://jaapharmsma.nl/about/">
+<meta property="og:image" content="https://jaapharmsma.nl/images/jaap-harmsma.webp">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://jaapharmsma.nl/images/jaap-harmsma.webp">
 </head>
 <body>
-<header class="site"><div class="wrap">
-  <a class="brand" href="/">Jaap Harmsma</a>
-  <nav aria-label="Main">
-    <a href="/about/" aria-current="page">About</a>
-    <a href="/writing/">Writing</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="pagina nav-in">
+  <a class="brand" href="/"><img src="/images/jaap-harmsma.webp" alt="" width="40" height="40"><span>Jaap Harmsma</span></a>
+  <nav aria-label="Main" class="nav-links">
     <a href="/projects/">Projects</a>
+    <a href="/writing/">Writing</a>
+    <a href="/about/" aria-current="page">About</a>
+    <button type="button" class="themaknop" id="themaknop" aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="zon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke-linecap="round"/></svg><svg class="maan" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" stroke-linejoin="round"/></svg></button>
   </nav>
 </div></header>
-<main><div class="wrap">
-  <h1>About</h1>
-  <p class="lead">Jaap Harmsma is a Dutch builder of multi-agent AI systems and a co-founder of <a href="https://www.climate-cooperative.com">Climate Cooperative</a>. He designs, runs and improves teams of AI agents on his own hardware, and he built <a href="https://politiekcorrect.com">PolitiekCorrect</a>, a system of AI agents that runs the numbers on Dutch government policy.</p>
-  <p class="muted">Updated November 2026.</p>
-  <p>I am based in the Netherlands, and I build and run teams of AI agents that get real work done.</p>
+<main id="main">
+  <div class="pagina paginakop">
+    <h1>About</h1>
+    <p class="lead">Jaap Harmsma is a Dutch builder of multi-agent AI systems and a co-founder of <a href="https://www.climate-cooperative.com">Climate Cooperative</a>. He designs, runs and improves teams of AI agents on his own hardware, and he built <a href="https://politiekcorrect.com">PolitiekCorrect</a>, a system of AI agents that runs the numbers on Dutch government policy.</p>
+    <p class="muted">Updated November 2026.</p>
+  </div>
+  <div class="pagina twee">
+    <div class="prose">
+      <p>I am based in the Netherlands, and I build and run teams of AI agents that get real work done.</p>
 
-  <h2>What I do</h2>
-  <p>A lot of my time goes into making AI agents useful in practice. That means more than a clever prompt: it is roles, routing, knowledge, checks, permissions and recovery. I run my own system on hardware at home, so I see every part of it, including the parts that fail.</p>
+      <h2>What I do</h2>
+      <p>A lot of my time goes into making AI agents useful in practice. That means more than a clever prompt: it is roles, routing, knowledge, checks, permissions and recovery. I run my own system on hardware at home, so I see every part of it, including the parts that fail.</p>
 
-  <h2>How I think about agents</h2>
-  <ul class="plain">
-    <li><strong>Specialists beat generalists.</strong> Separate agents for building, testing, security and research, each with the knowledge their job needs.</li>
-    <li><strong>Checks are tools, not gates.</strong> The maker runs the check itself. A hard gate is for irreversible or safety-critical steps only.</li>
-    <li><strong>Clear limits on autonomy.</strong> Agents get the rights their work needs. A short list of actions always needs a human decision.</li>
-    <li><strong>The repository is the source of truth.</strong> When notes and reality disagree, check the live system and fix the notes.</li>
-  </ul>
+      <h2>How I think about agents</h2>
+      <ul>
+        <li><strong>Specialists beat generalists.</strong> Separate agents for building, testing, security and research, each with the knowledge their job needs.</li>
+        <li><strong>Checks are tools, not gates.</strong> The maker runs the check itself. A hard gate is for irreversible or safety-critical steps only.</li>
+        <li><strong>Clear limits on autonomy.</strong> Agents get the rights their work needs. A short list of actions always needs a human decision.</li>
+        <li><strong>The repository is the source of truth.</strong> When notes and reality disagree, check the live system and fix the notes.</li>
+      </ul>
 
-  <h2>Elsewhere</h2>
-  <ul class="plain">
-    <li><a href="https://github.com/jgharmsma">GitHub</a></li>
-    <li><a href="https://www.linkedin.com/in/jaapharmsma/">LinkedIn</a></li>
-    <li><a href="https://x.com/Jaap_NL_">X</a></li>
-  </ul>
-</div></main>
-<footer class="site"><div class="wrap">
+      <h2>Work</h2>
+      <ul>
+        <li><a href="/projects/">PolitiekCorrect, Quest Cat and my agent team</a></li>
+        <li><a href="/writing/">Writing on agents, autonomy and self-hosting</a></li>
+      </ul>
+    </div>
+    <aside class="zij" aria-label="About the author"><div class="card">
+      <img class="avatar" src="/images/jaap-harmsma.webp" alt="Jaap Harmsma" width="88" height="88">
+      <h3>Jaap Harmsma</h3>
+      <p>Builds teams of AI agents that actually get real work done. Co-founder of Climate Cooperative.</p>
+      <ul>
+        <li><a href="https://github.com/jgharmsma">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/jaapharmsma/">LinkedIn</a></li>
+        <li><a href="https://x.com/Jaap_NL_">X</a></li>
+      </ul>
+    </div></aside>
+  </div>
+</main>
+<footer class="voet"><div class="pagina">
   <span>&copy; 2026 Jaap Harmsma</span>
-  <span>Co-founder of <a href="https://www.climate-cooperative.com">Climate Cooperative</a></span>
+  <span>Co-founder of <a href="https://www.climate-cooperative.com">Climate Cooperative</a> &middot; <a href="https://github.com/jgharmsma">GitHub</a> &middot; <a href="https://www.linkedin.com/in/jaapharmsma/">LinkedIn</a> &middot; <a href="https://x.com/Jaap_NL_">X</a></span>
 </div></footer>
+<script src="/theme.js" defer></script>
 </body>
 </html>

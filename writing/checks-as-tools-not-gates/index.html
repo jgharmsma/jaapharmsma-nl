@@ -6,11 +6,15 @@
 <title>Why I stopped letting checks fail my AI agents' work | Jaap Harmsma</title>
 <meta name="description" content="Quality checks work better as a tool the agent runs itself than as a gate that fails its work afterwards. What I learned when a post-hoc check rejected four good posts in a row.">
 <link rel="canonical" href="https://jaapharmsma.nl/writing/checks-as-tools-not-gates/">
+<script>try{var t=localStorage.getItem("thema");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="/style.css">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Why I stopped letting checks fail my AI agents' work">
-<meta property="og:description" content="Checks as tools, not gates: what I changed in my agent pipeline and why.">
+<meta property="og:title" content="Why I stopped letting checks fail my AI agents' work | Jaap Harmsma">
+<meta property="og:description" content="Quality checks work better as a tool the agent runs itself than as a gate that fails its work afterwards. What I learned when a post-hoc check rejected four good posts in a row.">
 <meta property="og:url" content="https://jaapharmsma.nl/writing/checks-as-tools-not-gates/">
+<meta property="og:image" content="https://jaapharmsma.nl/images/jaap-harmsma.webp">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://jaapharmsma.nl/images/jaap-harmsma.webp">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -18,56 +22,77 @@
   "headline": "Why I stopped letting checks fail my AI agents' work",
   "datePublished": "2026-11-27",
   "inLanguage": "en",
+  "image": "https://jaapharmsma.nl/images/jaap-harmsma.webp",
   "mainEntityOfPage": "https://jaapharmsma.nl/writing/checks-as-tools-not-gates/",
-  "author": { "@id": "https://jaapharmsma.nl/#jaap" }
+  "author": {
+    "@id": "https://jaapharmsma.nl/#jaap"
+  }
 }
 </script>
 </head>
 <body>
-<header class="site"><div class="wrap">
-  <a class="brand" href="/">Jaap Harmsma</a>
-  <nav aria-label="Main">
-    <a href="/about/">About</a>
-    <a href="/writing/" aria-current="page">Writing</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="pagina nav-in">
+  <a class="brand" href="/"><img src="/images/jaap-harmsma.webp" alt="" width="40" height="40"><span>Jaap Harmsma</span></a>
+  <nav aria-label="Main" class="nav-links">
     <a href="/projects/">Projects</a>
+    <a href="/writing/" aria-current="page">Writing</a>
+    <a href="/about/">About</a>
+    <button type="button" class="themaknop" id="themaknop" aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="zon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke-linecap="round"/></svg><svg class="maan" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" stroke-linejoin="round"/></svg></button>
   </nav>
 </div></header>
-<main><div class="wrap">
-  <p class="muted">27 November 2026</p>
-  <h1>Why I stopped letting checks fail my AI agents' work</h1>
-  <p class="lead">Quality checks work better as a tool the agent runs itself than as a gate that fails its work afterwards.</p>
+<main id="main">
+  <div class="pagina paginakop">
+    <p class="artikelkop">27 November 2026 &middot; <a href="/writing/">All writing</a></p>
+    <h1>Why I stopped letting checks fail my AI agents' work</h1>
+    <p class="lead">Quality checks work better as a tool the agent runs itself than as a gate that fails its work afterwards.</p>
+  </div>
+  <div class="pagina twee">
+    <article class="prose">
+      <p>In November my content pipeline rejected four good posts in a row. The agent had done its job each time. A check that ran after the agent was finished decided otherwise, and each rejection produced a failed task and an alert for me to look at.</p>
 
-  <p>In November my content pipeline rejected four good posts in a row. The agent had done its job each time. A check that ran after the agent was finished decided otherwise, and each rejection produced a failed task and an alert for me to look at.</p>
+      <p>None of the rejections said anything about the quality of the posts. The causes were an overly strict repetition rule, a metadata key the check did not know, and a block of notes in the output. All three were things the agent could have fixed in seconds, if it had known about them before it stopped.</p>
 
-  <p>None of the rejections said anything about the quality of the posts. The causes were an overly strict repetition rule, a metadata key the check did not know, and a block of notes in the output. All three were things the agent could have fixed in seconds, if it had known about them before it stopped.</p>
+      <h2>The problem with a check after the maker</h2>
+      <p>A check that runs after the maker is done has two weaknesses. It cannot be corrected in context, because the agent that understood the task has already finished. And it turns every small mismatch into a failure, so the pipeline spends its effort on failed tasks and alerts instead of on the work.</p>
 
-  <h2>The problem with a check after the maker</h2>
-  <p>A check that runs after the maker is done has two weaknesses. It cannot be corrected in context, because the agent that understood the task has already finished. And it turns every small mismatch into a failure, so the pipeline spends its effort on failed tasks and alerts instead of on the work.</p>
+      <h2>What I changed</h2>
+      <p>I now give the agent the check as a command to run before it finishes. The agent runs it, reads the findings and fixes them in the same session, with all the context it needs. The check is a tool in the maker's hands.</p>
 
-  <h2>What I changed</h2>
-  <p>I now give the agent the check as a command to run before it finishes. The agent runs it, reads the findings and fixes them in the same session, with all the context it needs. The check is a tool in the maker's hands.</p>
+      <p>The gate in the pipeline stays as a rare safety net, and it blocks only two kinds of things:</p>
+      <ul>
+        <li>what the downstream system would reject anyway, such as a wrong format;</li>
+        <li>what is irreversible or unsafe, such as publishing or exposing a secret.</li>
+      </ul>
+      <p>Everything stylistic is a warning. A style finding is never a reason to fail a task.</p>
 
-  <p>The gate in the pipeline stays as a rare safety net, and it blocks only two kinds of things:</p>
-  <ul class="plain">
-    <li>what the downstream system would reject anyway, such as a wrong format;</li>
-    <li>what is irreversible or unsafe, such as publishing or exposing a secret.</li>
-  </ul>
-  <p>Everything stylistic is a warning. A style finding is never a reason to fail a task.</p>
+      <h2>When a check gives a false positive</h2>
+      <p>The tempting fix is to loosen the threshold. I now treat a false positive as a design problem in the check. If a repetition rule fails good posts, the rule is wrong, and a more generous number only hides that. Fix the check, then keep the threshold honest.</p>
 
-  <h2>When a check gives a false positive</h2>
-  <p>The tempting fix is to loosen the threshold. I now treat a false positive as a design problem in the check. If a repetition rule fails good posts, the rule is wrong, and a more generous number only hides that. Fix the check, then keep the threshold honest.</p>
+      <h2>Why this matters more with agents</h2>
+      <p>A human who is told a report failed a check goes back and fixes it. A pipeline that fails a task often starts a new run, which costs time and tokens and may produce the same failure again. Agents are good at fixing a concrete finding within their own session. They are bad at recovering from an opaque rejection afterwards. A design that fits that difference gets more good work through.</p>
 
-  <h2>Why this matters more with agents</h2>
-  <p>A human who is told a report failed a check goes back and fixes it. A pipeline that fails a task often starts a new run, which costs time and tokens and may produce the same failure again. Agents are good at fixing a concrete finding within their own session. They are bad at recovering from an opaque rejection afterwards. A design that fits that difference gets more good work through.</p>
+      <h2>Limits</h2>
+      <p>This comes from one pipeline, and I do not claim it generalises to every setup. There are also cases where an independent check is the whole point, for example when the person or agent that made the work should not be the one to approve it. My rule is narrower: for quality and style, put the check in the maker's hands, and keep hard blocks for the irreversible and the unsafe.</p>
 
-  <h2>Limits</h2>
-  <p>This comes from one pipeline, and I do not claim it generalises to every setup. There are also cases where an independent check is the whole point, for example when the person or agent that made the work should not be the one to approve it. My rule is narrower: for quality and style, put the check in the maker's hands, and keep hard blocks for the irreversible and the unsafe.</p>
-
-  <p class="muted"><a href="/writing/">&larr; All writing</a></p>
-</div></main>
-<footer class="site"><div class="wrap">
+      <p class="muted"><a href="/writing/">&larr; All writing</a></p>
+    </article>
+    <aside class="zij" aria-label="About the author"><div class="card">
+      <img class="avatar" src="/images/jaap-harmsma.webp" alt="Jaap Harmsma" width="88" height="88">
+      <h3>Jaap Harmsma</h3>
+      <p>Builds teams of AI agents that actually get real work done. Co-founder of Climate Cooperative.</p>
+      <ul>
+        <li><a href="https://github.com/jgharmsma">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/jaapharmsma/">LinkedIn</a></li>
+        <li><a href="https://x.com/Jaap_NL_">X</a></li>
+      </ul>
+    </div></aside>
+  </div>
+</main>
+<footer class="voet"><div class="pagina">
   <span>&copy; 2026 Jaap Harmsma</span>
-  <span>Co-founder of <a href="https://www.climate-cooperative.com">Climate Cooperative</a></span>
+  <span>Co-founder of <a href="https://www.climate-cooperative.com">Climate Cooperative</a> &middot; <a href="https://github.com/jgharmsma">GitHub</a> &middot; <a href="https://www.linkedin.com/in/jaapharmsma/">LinkedIn</a> &middot; <a href="https://x.com/Jaap_NL_">X</a></span>
 </div></footer>
+<script src="/theme.js" defer></script>
 </body>
 </html>
