@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why I stopped letting checks fail my AI agents' work | Jaap Harmsma</title>
+<meta name="description" content="Quality checks work better as a tool the agent runs itself than as a gate that fails its work afterwards. What I learned when a post-hoc check rejected four good posts in a row.">
+<link rel="canonical" href="https://jaapharmsma.nl/writing/checks-as-tools-not-gates/">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why I stopped letting checks fail my AI agents' work">
+<meta property="og:description" content="Checks as tools, not gates: what I changed in my agent pipeline and why.">
+<meta property="og:url" content="https://jaapharmsma.nl/writing/checks-as-tools-not-gates/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Why I stopped letting checks fail my AI agents' work",
+  "datePublished": "2026-11-27",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://jaapharmsma.nl/writing/checks-as-tools-not-gates/",
+  "author": { "@id": "https://jaapharmsma.nl/#jaap" }
+}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/">Jaap Harmsma</a>
+  <nav aria-label="Main">
+    <a href="/about/">About</a>
+    <a href="/writing/" aria-current="page">Writing</a>
+    <a href="/projects/">Projects</a>
+  </nav>
+</div></header>
+<main><div class="wrap">
+  <p class="muted">27 November 2026</p>
+  <h1>Why I stopped letting checks fail my AI agents' work</h1>
+  <p class="lead">Quality checks work better as a tool the agent runs itself than as a gate that fails its work afterwards.</p>
+
+  <p>In November my content pipeline rejected four good posts in a row. The agent had done its job each time. A check that ran after the agent was finished decided otherwise, and each rejection produced a failed task and an alert for me to look at.</p>
+
+  <p>None of the rejections said anything about the quality of the posts. The causes were an overly strict repetition rule, a metadata key the check did not know, and a block of notes in the output. All three were things the agent could have fixed in seconds, if it had known about them before it stopped.</p>
+
+  <h2>The problem with a check after the maker</h2>
+  <p>A check that runs after the maker is done has two weaknesses. It cannot be corrected in context, because the agent that understood the task has already finished. And it turns every small mismatch into a failure, so the pipeline spends its effort on failed tasks and alerts instead of on the work.</p>
+
+  <h2>What I changed</h2>
+  <p>I now give the agent the check as a command to run before it finishes. The agent runs it, reads the findings and fixes them in the same session, with all the context it needs. The check is a tool in the maker's hands.</p>
+
+  <p>The gate in the pipeline stays as a rare safety net, and it blocks only two kinds of things:</p>
+  <ul class="plain">
+    <li>what the downstream system would reject anyway, such as a wrong format;</li>
+    <li>what is irreversible or unsafe, such as publishing or exposing a secret.</li>
+  </ul>
+  <p>Everything stylistic is a warning. A style finding is never a reason to fail a task.</p>
+
+  <h2>When a check gives a false positive</h2>
+  <p>The tempting fix is to loosen the threshold. I now treat a false positive as a design problem in the check. If a repetition rule fails good posts, the rule is wrong, and a more generous number only hides that. Fix the check, then keep the threshold honest.</p>
+
+  <h2>Why this matters more with agents</h2>
+  <p>A human who is told a report failed a check goes back and fixes it. A pipeline that fails a task often starts a new run, which costs time and tokens and may produce the same failure again. Agents are good at fixing a concrete finding within their own session. They are bad at recovering from an opaque rejection afterwards. A design that fits that difference gets more good work through.</p>
+
+  <h2>Limits</h2>
+  <p>This comes from one pipeline, and I do not claim it generalises to every setup. There are also cases where an independent check is the whole point, for example when the person or agent that made the work should not be the one to approve it. My rule is narrower: for quality and style, put the check in the maker's hands, and keep hard blocks for the irreversible and the unsafe.</p>
+
+  <p class="muted"><a href="/writing/">&larr; All writing</a></p>
+</div></main>
+<footer class="site"><div class="wrap">
+  <span>&copy; 2026 Jaap Harmsma</span>
+  <span>Co-founder of <a href="https://www.climate-cooperative.com">Climate Cooperative</a></span>
+</div></footer>
+</body>
+</html>

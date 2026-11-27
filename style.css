@@ -1,0 +1,56 @@
+:root {
+  --bg: #fbfaf7;
+  --fg: #1d2420;
+  --muted: #5a645e;
+  --accent: #1f6f54;
+  --line: #dfe3dc;
+  --card: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101512;
+    --fg: #e8ede9;
+    --muted: #9aa69f;
+    --accent: #6fcfa6;
+    --line: #26312b;
+    --card: #161d19;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+.wrap { max-width: 42rem; margin: 0 auto; padding: 0 1rem; }
+header.site { border-bottom: 1px solid var(--line); }
+header.site .wrap {
+  display: flex; flex-wrap: wrap; gap: .5rem 1.5rem;
+  align-items: baseline; justify-content: space-between; padding-top: 1rem; padding-bottom: 1rem;
+}
+header.site .brand { font-weight: 650; color: var(--fg); text-decoration: none; letter-spacing: .01em; }
+header.site nav { display: flex; gap: 1.25rem; }
+header.site nav a { color: var(--muted); text-decoration: none; }
+header.site nav a:hover, header.site nav a[aria-current="page"] { color: var(--fg); }
+main { padding: 2.5rem 0 3rem; }
+h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 1rem; letter-spacing: -.01em; }
+h2 { font-size: 1.25rem; margin: 2.5rem 0 .75rem; }
+p { margin: 0 0 1rem; }
+.lead { font-size: 1.25rem; color: var(--fg); }
+.muted { color: var(--muted); }
+.cards { display: grid; gap: 1rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem;
+}
+.card h3 { margin: 0 0 .35rem; font-size: 1.05rem; }
+.card p { margin: 0; color: var(--muted); }
+ul.plain { padding-left: 1.2rem; }
+ul.plain li { margin-bottom: .5rem; }
+footer.site { border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
+footer.site .wrap { padding-top: 1.25rem; padding-bottom: 1.5rem; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 480px) { h1 { font-size: 1.75rem; } }
