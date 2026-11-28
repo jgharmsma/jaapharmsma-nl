@@ -1,18 +1,18 @@
 <!doctype html>
-<html lang="en"
-  data-title-en="Why I stopped letting checks fail my AI agents' work | Jaap Harmsma"
-  data-title-nl="Waarom ik checks niet meer het werk van mijn AI-agents laat afkeuren | Jaap Harmsma"
-  data-desc-en="Quality checks work better as a tool the agent runs itself than as a gate that fails its work afterwards. What I learned when a post-hoc check rejected four good posts in a row."
-  data-desc-nl="Kwaliteitschecks werken beter als tool die de agent zelf draait dan als poort die het werk achteraf afkeurt. Wat ik leerde toen een check achteraf vier goede posts achter elkaar afkeurde.">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Why I stopped letting checks fail my AI agents' work | Jaap Harmsma</title>
 <meta name="description" content="Quality checks work better as a tool the agent runs itself than as a gate that fails its work afterwards. What I learned when a post-hoc check rejected four good posts in a row.">
 <link rel="canonical" href="https://jaapharmsma.nl/writing/checks-as-tools-not-gates/">
-<script>try{var t=localStorage.getItem("thema");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}try{var l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("artikel-taal");if(l==="nl")document.documentElement.lang="nl"}catch(e){}</script>
+<link rel="alternate" hreflang="en" href="https://jaapharmsma.nl/writing/checks-as-tools-not-gates/">
+<link rel="alternate" hreflang="nl" href="https://jaapharmsma.nl/writing/checks-as-tools-not-gates/nl/">
+<link rel="alternate" hreflang="x-default" href="https://jaapharmsma.nl/writing/checks-as-tools-not-gates/">
+<script>try{var t=localStorage.getItem("thema");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}try{if(new URLSearchParams(location.search).get("lang")==="nl")location.replace("/writing/checks-as-tools-not-gates/nl/")}catch(e){}</script>
 <link rel="stylesheet" href="/style.css">
 <meta property="og:type" content="article">
+<meta property="og:locale" content="en">
 <meta property="og:title" content="Why I stopped letting checks fail my AI agents' work | Jaap Harmsma">
 <meta property="og:description" content="Quality checks work better as a tool the agent runs itself than as a gate that fails its work afterwards. What I learned when a post-hoc check rejected four good posts in a row.">
 <meta property="og:url" content="https://jaapharmsma.nl/writing/checks-as-tools-not-gates/">
@@ -25,7 +25,7 @@
   "@type": "Article",
   "headline": "Why I stopped letting checks fail my AI agents' work",
   "datePublished": "2026-11-27",
-  "inLanguage": ["en", "nl"],
+  "inLanguage": "en",
   "image": "https://jaapharmsma.nl/images/jaap-harmsma.webp",
   "mainEntityOfPage": "https://jaapharmsma.nl/writing/checks-as-tools-not-gates/",
   "author": {
@@ -47,91 +47,48 @@
 </div></header>
 <main id="main">
   <div class="pagina paginakop">
-    <p class="taalkeuze" role="group" aria-label="Language / Taal">
-      <button type="button" data-lang="en" aria-pressed="true">English</button>
-      <button type="button" data-lang="nl" aria-pressed="false">Nederlands</button>
+    <p class="taalkeuze" role="navigation" aria-label="Language">
+      <a href="/writing/checks-as-tools-not-gates/" hreflang="en" lang="en" aria-current="page">English</a>
+      <a href="/writing/checks-as-tools-not-gates/nl/" hreflang="nl" lang="nl">Nederlands</a>
     </p>
-    <div data-lang-panel="en">
-      <p class="artikelkop">27 November 2026 &middot; <a href="/writing/">All writing</a></p>
-      <h1>Why I stopped letting checks fail my AI agents' work</h1>
-      <p class="lead">Quality checks work better as a tool the agent runs itself than as a gate that fails its work afterwards.</p>
-    </div>
-    <div data-lang-panel="nl" hidden>
-      <p class="artikelkop">27 november 2026 &middot; <a href="/writing/">Alle artikelen</a></p>
-      <h1>Waarom ik checks niet meer het werk van mijn AI-agents laat afkeuren</h1>
-      <p class="lead">Kwaliteitschecks werken beter als tool die de agent zelf draait dan als poort die het werk achteraf afkeurt.</p>
-    </div>
+    <p class="artikelkop">27 November 2026 &middot; <a href="/writing/">All writing</a></p>
+    <h1>Why I stopped letting checks fail my AI agents' work</h1>
+    <p class="lead">Quality checks work better as a tool the agent runs itself than as a gate that fails its work afterwards.</p>
   </div>
   <div class="pagina twee">
-    <div>
-      <article class="prose" data-lang-panel="en">
-        <p>In November my content pipeline rejected four good posts in a row. The agent had done its job each time. A check that ran after the agent was finished decided otherwise, and each rejection produced a failed task and an alert for me to look at.</p>
+    <article class="prose">
+      <p>In November my content pipeline rejected four good posts in a row. The agent had done its job each time. A check that ran after the agent was finished decided otherwise, and each rejection produced a failed task and an alert for me to look at.</p>
 
-        <p>None of the rejections said anything about the quality of the posts. The causes were an overly strict repetition rule, a metadata key the check did not know, and a block of notes in the output. All three were things the agent could have fixed in seconds, if it had known about them before it stopped.</p>
+      <p>None of the rejections said anything about the quality of the posts. The causes were an overly strict repetition rule, a metadata key the check did not know, and a block of notes in the output. All three were things the agent could have fixed in seconds, if it had known about them before it stopped.</p>
 
-        <h2>The problem with a check after the maker</h2>
-        <p>A check that runs after the maker is done has two weaknesses. It cannot be corrected in context, because the agent that understood the task has already finished. And it turns every small mismatch into a failure, so the pipeline spends its effort on failed tasks and alerts instead of on the work.</p>
+      <h2>The problem with a check after the maker</h2>
+      <p>A check that runs after the maker is done has two weaknesses. It cannot be corrected in context, because the agent that understood the task has already finished. And it turns every small mismatch into a failure, so the pipeline spends its effort on failed tasks and alerts instead of on the work.</p>
 
-        <h2>What I changed</h2>
-        <p>I now give the agent the check as a command to run before it finishes. The agent runs it, reads the findings and fixes them in the same session, with all the context it needs. The check is a tool in the maker's hands.</p>
+      <h2>What I changed</h2>
+      <p>I now give the agent the check as a command to run before it finishes. The agent runs it, reads the findings and fixes them in the same session, with all the context it needs. The check is a tool in the maker's hands.</p>
 
-        <p>The gate in the pipeline stays as a rare safety net, and it blocks only two kinds of things:</p>
-        <ul>
-          <li>what the downstream system would reject anyway, such as a wrong format;</li>
-          <li>what is irreversible or unsafe, such as publishing or exposing a secret.</li>
-        </ul>
-        <p>Everything stylistic is a warning. A style finding is never a reason to fail a task.</p>
+      <p>The gate in the pipeline stays as a rare safety net, and it blocks only two kinds of things:</p>
+      <ul>
+        <li>what the downstream system would reject anyway, such as a wrong format;</li>
+        <li>what is irreversible or unsafe, such as publishing or exposing a secret.</li>
+      </ul>
+      <p>Everything stylistic is a warning. A style finding is never a reason to fail a task.</p>
 
-        <h2>When a check gives a false positive</h2>
-        <p>The tempting fix is to loosen the threshold. I now treat a false positive as a design problem in the check. If a repetition rule fails good posts, the rule is wrong, and a more generous number only hides that. Fix the check, then keep the threshold honest.</p>
+      <h2>When a check gives a false positive</h2>
+      <p>The tempting fix is to loosen the threshold. I now treat a false positive as a design problem in the check. If a repetition rule fails good posts, the rule is wrong, and a more generous number only hides that. Fix the check, then keep the threshold honest.</p>
 
-        <h2>Why this matters more with agents</h2>
-        <p>A human who is told a report failed a check goes back and fixes it. A pipeline that fails a task often starts a new run, which costs time and tokens and may produce the same failure again. Agents are good at fixing a concrete finding within their own session. They are bad at recovering from an opaque rejection afterwards. A design that fits that difference gets more good work through.</p>
+      <h2>Why this matters more with agents</h2>
+      <p>A human who is told a report failed a check goes back and fixes it. A pipeline that fails a task often starts a new run, which costs time and tokens and may produce the same failure again. Agents are good at fixing a concrete finding within their own session. They are bad at recovering from an opaque rejection afterwards. A design that fits that difference gets more good work through.</p>
 
-        <h2>Limits</h2>
-        <p>This comes from one pipeline, and I do not claim it generalises to every setup. There are also cases where an independent check is the whole point, for example when the person or agent that made the work should not be the one to approve it. My rule is narrower: for quality and style, put the check in the maker's hands, and keep hard blocks for the irreversible and the unsafe.</p>
+      <h2>Limits</h2>
+      <p>This comes from one pipeline, and I do not claim it generalises to every setup. There are also cases where an independent check is the whole point, for example when the person or agent that made the work should not be the one to approve it. My rule is narrower: for quality and style, put the check in the maker's hands, and keep hard blocks for the irreversible and the unsafe.</p>
 
-        <p class="muted"><a href="/writing/">&larr; All writing</a></p>
-      </article>
-      <article class="prose" data-lang-panel="nl" hidden>
-        <p>In november keurde mijn contentpipeline vier goede posts achter elkaar af. De agent had zijn werk elke keer gedaan. Een check die draaide nadat de agent klaar was oordeelde anders, en elke afkeuring leverde een mislukte taak en een alert op waar ik naar moest kijken.</p>
-
-        <p>Geen van de afkeuringen zei iets over de kwaliteit van de posts. De oorzaken waren een te strikte herhalingsregel, een metadatakey die de check niet kende, en een blok notities in de output. Alle drie dingen die de agent in seconden had kunnen fixen, als hij ervan had geweten voordat hij stopte.</p>
-
-        <h2>Het probleem van een check na de maker</h2>
-        <p>Een check die draait nadat de maker klaar is heeft twee zwakke plekken. Hij kan niet in context worden gecorrigeerd, omdat de agent die de taak begreep al klaar is. En hij maakt van elke kleine mismatch een failure, zodat de pipeline zijn energie steekt in mislukte taken en alerts in plaats van in het werk.</p>
-
-        <h2>Wat ik veranderde</h2>
-        <p>Ik geef de agent de check nu als een commando om te draaien voordat hij afrondt. De agent draait hem, leest de bevindingen en fixt ze in dezelfde sessie, met alle context die hij nodig heeft. De check is een tool in handen van de maker.</p>
-
-        <p>De poort in de pipeline blijft als zeldzaam vangnet, en blokkeert alleen twee soorten dingen:</p>
-        <ul>
-          <li>wat het downstream-systeem sowieso zou afwijzen, zoals een verkeerd formaat;</li>
-          <li>wat onomkeerbaar of onveilig is, zoals publiceren of een geheim blootleggen.</li>
-        </ul>
-        <p>Alles stilistisch is een waarschuwing. Een stijlbevinding is nooit een reden om een taak te laten falen.</p>
-
-        <h2>Als een check een false positive geeft</h2>
-        <p>De verleiding is om de drempel te versoepelen. Ik behandel een false positive nu als een ontwerpprobleem in de check. Als een herhalingsregel goede posts afkeurt, is de regel fout, en een ruimere drempel verbergt dat alleen. Fix de check, en houd de drempel eerlijk.</p>
-
-        <h2>Waarom dit meer telt bij agents</h2>
-        <p>Een mens die hoort dat een rapport een check niet haalde, gaat terug en fixt het. Een pipeline die een taak afkeurt start vaak een nieuwe run, die tijd en tokens kost en dezelfde failure opnieuw kan opleveren. Agents zijn goed in het fixen van een concrete bevinding binnen hun eigen sessie. Ze zijn slecht in herstellen van een ondoorzichtige afkeuring achteraf. Een ontwerp dat bij dat verschil past krijgt meer goed werk erdoor.</p>
-
-        <h2>Grenzen</h2>
-        <p>Dit komt uit één pipeline, en ik claim niet dat het voor elke setup geldt. Er zijn ook gevallen waarin een onafhankelijke check juist het punt is, bijvoorbeeld als de persoon of agent die het werk maakte niet degene mag zijn die het goedkeurt. Mijn regel is smaller: voor kwaliteit en stijl zet je de check in handen van de maker, en houd je harde blokkades voor het onomkeerbare en het onveilige.</p>
-
-        <p class="muted"><a href="/writing/">&larr; Alle artikelen</a></p>
-      </article>
-    </div>
+      <p class="muted"><a href="/writing/">&larr; All writing</a></p>
+    </article>
     <aside class="zij" aria-label="About the author"><div class="card">
       <img class="avatar" src="/images/jaap-harmsma.webp" alt="Jaap Harmsma" width="88" height="88">
       <h3>Jaap Harmsma</h3>
-      <div data-lang-panel="en">
-        <p>Builds teams of AI agents that actually get real work done. Co-founder of Climate Cooperative.</p>
-      </div>
-      <div data-lang-panel="nl" hidden>
-        <p>Bouwt teams van AI-agents die echt werk afkrijgen. Co-founder van Climate Cooperative.</p>
-      </div>
+      <p>Builds teams of AI agents that actually get real work done. Co-founder of Climate Cooperative.</p>
       <ul>
         <li><a href="https://github.com/jgharmsma">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/jaapharmsma/">LinkedIn</a></li>
@@ -145,6 +102,5 @@
   <span>Co-founder of <a href="https://www.climate-cooperative.com">Climate Cooperative</a> &middot; <a href="https://github.com/jgharmsma">GitHub</a> &middot; <a href="https://www.linkedin.com/in/jaapharmsma/">LinkedIn</a> &middot; <a href="https://x.com/Jaap_NL_">X</a></span>
 </div></footer>
 <script src="/theme.js" defer></script>
-<script src="/lang.js" defer></script>
 </body>
 </html>

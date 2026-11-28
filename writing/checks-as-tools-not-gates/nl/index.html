@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waarom ik checks niet meer het werk van mijn AI-agents laat afkeuren | Jaap Harmsma</title>
+<meta name="description" content="Kwaliteitschecks werken beter als tool die de agent zelf draait dan als poort die het werk achteraf afkeurt. Wat ik leerde toen een check achteraf vier goede posts achter elkaar afkeurde.">
+<link rel="canonical" href="https://jaapharmsma.nl/writing/checks-as-tools-not-gates/nl/">
+<link rel="alternate" hreflang="en" href="https://jaapharmsma.nl/writing/checks-as-tools-not-gates/">
+<link rel="alternate" hreflang="nl" href="https://jaapharmsma.nl/writing/checks-as-tools-not-gates/nl/">
+<link rel="alternate" hreflang="x-default" href="https://jaapharmsma.nl/writing/checks-as-tools-not-gates/">
+<script>try{var t=localStorage.getItem("thema");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Waarom ik checks niet meer het werk van mijn AI-agents laat afkeuren | Jaap Harmsma">
+<meta property="og:description" content="Kwaliteitschecks werken beter als tool die de agent zelf draait dan als poort die het werk achteraf afkeurt. Wat ik leerde toen een check achteraf vier goede posts achter elkaar afkeurde.">
+<meta property="og:url" content="https://jaapharmsma.nl/writing/checks-as-tools-not-gates/nl/">
+<meta property="og:image" content="https://jaapharmsma.nl/images/jaap-harmsma.webp">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://jaapharmsma.nl/images/jaap-harmsma.webp">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Waarom ik checks niet meer het werk van mijn AI-agents laat afkeuren",
+  "datePublished": "2026-11-27",
+  "inLanguage": "nl",
+  "image": "https://jaapharmsma.nl/images/jaap-harmsma.webp",
+  "mainEntityOfPage": "https://jaapharmsma.nl/writing/checks-as-tools-not-gates/nl/",
+  "author": {
+    "@id": "https://jaapharmsma.nl/#jaap"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Ga naar inhoud</a>
+<header class="nav"><div class="pagina nav-in">
+  <a class="brand" href="/"><img src="/images/jaap-harmsma.webp" alt="" width="40" height="40"><span>Jaap Harmsma</span></a>
+  <nav aria-label="Hoofdmenu" class="nav-links">
+    <a href="/projects/">Projects</a>
+    <a href="/writing/" aria-current="page">Writing</a>
+    <a href="/about/">About</a>
+    <button type="button" class="themaknop" id="themaknop" aria-label="Schakel naar donker thema" title="Schakel naar donker thema"><svg class="zon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke-linecap="round"/></svg><svg class="maan" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" stroke-linejoin="round"/></svg></button>
+  </nav>
+</div></header>
+<main id="main">
+  <div class="pagina paginakop">
+    <p class="taalkeuze" role="navigation" aria-label="Taal">
+      <a href="/writing/checks-as-tools-not-gates/" hreflang="en" lang="en">English</a>
+      <a href="/writing/checks-as-tools-not-gates/nl/" hreflang="nl" lang="nl" aria-current="page">Nederlands</a>
+    </p>
+    <p class="artikelkop">27 november 2026 &middot; <a href="/writing/">Alle artikelen</a></p>
+    <h1>Waarom ik checks niet meer het werk van mijn AI-agents laat afkeuren</h1>
+    <p class="lead">Kwaliteitschecks werken beter als tool die de agent zelf draait dan als poort die het werk achteraf afkeurt.</p>
+  </div>
+  <div class="pagina twee">
+    <article class="prose">
+      <p>In november keurde mijn contentpipeline vier goede posts achter elkaar af. De agent had zijn werk elke keer gedaan. Een check die draaide nadat de agent klaar was oordeelde anders, en elke afkeuring leverde een mislukte taak en een alert op waar ik naar moest kijken.</p>
+
+      <p>Geen van de afkeuringen zei iets over de kwaliteit van de posts. De oorzaken waren een te strikte herhalingsregel, een metadatakey die de check niet kende, en een blok notities in de output. Alle drie dingen die de agent in seconden had kunnen fixen, als hij ervan had geweten voordat hij stopte.</p>
+
+      <h2>Het probleem van een check na de maker</h2>
+      <p>Een check die draait nadat de maker klaar is heeft twee zwakke plekken. Hij kan niet in context worden gecorrigeerd, omdat de agent die de taak begreep al klaar is. En hij maakt van elke kleine mismatch een failure, zodat de pipeline zijn energie steekt in mislukte taken en alerts in plaats van in het werk.</p>
+
+      <h2>Wat ik veranderde</h2>
+      <p>Ik geef de agent de check nu als een commando om te draaien voordat hij afrondt. De agent draait hem, leest de bevindingen en fixt ze in dezelfde sessie, met alle context die hij nodig heeft. De check is een tool in handen van de maker.</p>
+
+      <p>De poort in de pipeline blijft als zeldzaam vangnet, en blokkeert alleen twee soorten dingen:</p>
+      <ul>
+        <li>wat het downstream-systeem sowieso zou afwijzen, zoals een verkeerd formaat;</li>
+        <li>wat onomkeerbaar of onveilig is, zoals publiceren of een geheim blootleggen.</li>
+      </ul>
+      <p>Alles stilistisch is een waarschuwing. Een stijlbevinding is nooit een reden om een taak te laten falen.</p>
+
+      <h2>Als een check een false positive geeft</h2>
+      <p>De verleiding is om de drempel te versoepelen. Ik behandel een false positive nu als een ontwerpprobleem in de check. Als een herhalingsregel goede posts afkeurt, is de regel fout, en een ruimere drempel verbergt dat alleen. Fix de check, en houd de drempel eerlijk.</p>
+
+      <h2>Waarom dit meer telt bij agents</h2>
+      <p>Een mens die hoort dat een rapport een check niet haalde, gaat terug en fixt het. Een pipeline die een taak afkeurt start vaak een nieuwe run, die tijd en tokens kost en dezelfde failure opnieuw kan opleveren. Agents zijn goed in het fixen van een concrete bevinding binnen hun eigen sessie. Ze zijn slecht in herstellen van een ondoorzichtige afkeuring achteraf. Een ontwerp dat bij dat verschil past krijgt meer goed werk erdoor.</p>
+
+      <h2>Grenzen</h2>
+      <p>Dit komt uit één pipeline, en ik claim niet dat het voor elke setup geldt. Er zijn ook gevallen waarin een onafhankelijke check juist het punt is, bijvoorbeeld als de persoon of agent die het werk maakte niet degene mag zijn die het goedkeurt. Mijn regel is smaller: voor kwaliteit en stijl zet je de check in handen van de maker, en houd je harde blokkades voor het onomkeerbare en het onveilige.</p>
+
+      <p class="muted"><a href="/writing/">&larr; Alle artikelen</a></p>
+    </article>
+    <aside class="zij" aria-label="Over de auteur"><div class="card">
+      <img class="avatar" src="/images/jaap-harmsma.webp" alt="Jaap Harmsma" width="88" height="88">
+      <h3>Jaap Harmsma</h3>
+      <p>Bouwt teams van AI-agents die echt werk afkrijgen. Co-founder van Climate Cooperative.</p>
+      <ul>
+        <li><a href="https://github.com/jgharmsma">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/jaapharmsma/">LinkedIn</a></li>
+        <li><a href="https://x.com/Jaap_NL_">X</a></li>
+      </ul>
+    </div></aside>
+  </div>
+</main>
+<footer class="voet"><div class="pagina">
+  <span>&copy; 2026 Jaap Harmsma</span>
+  <span>Co-founder of <a href="https://www.climate-cooperative.com">Climate Cooperative</a> &middot; <a href="https://github.com/jgharmsma">GitHub</a> &middot; <a href="https://www.linkedin.com/in/jaapharmsma/">LinkedIn</a> &middot; <a href="https://x.com/Jaap_NL_">X</a></span>
+</div></footer>
+<script src="/theme.js" defer></script>
+</body>
+</html>

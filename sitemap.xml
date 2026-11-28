@@ -1,10 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>https://jaapharmsma.nl/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://jaapharmsma.nl/about/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://jaapharmsma.nl/projects/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://jaapharmsma.nl/writing/</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://jaapharmsma.nl/writing/checks-as-tools-not-gates/</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://jaapharmsma.nl/writing/blind-scoring-ai-policy-research/</loc><lastmod>2026-11-02</lastmod></url>
-  <url><loc>https://jaapharmsma.nl/writing/agent-rights-model/</loc><lastmod>2026-10-16</lastmod></url>
+  <url>
+    <loc>https://jaapharmsma.nl/writing/checks-as-tools-not-gates/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jaapharmsma.nl/writing/checks-as-tools-not-gates/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://jaapharmsma.nl/writing/checks-as-tools-not-gates/nl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jaapharmsma.nl/writing/checks-as-tools-not-gates/"/>
+  </url>
+  <url>
+    <loc>https://jaapharmsma.nl/writing/checks-as-tools-not-gates/nl/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jaapharmsma.nl/writing/checks-as-tools-not-gates/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://jaapharmsma.nl/writing/checks-as-tools-not-gates/nl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jaapharmsma.nl/writing/checks-as-tools-not-gates/"/>
+  </url>
+  <url>
+    <loc>https://jaapharmsma.nl/writing/blind-scoring-ai-policy-research/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jaapharmsma.nl/writing/blind-scoring-ai-policy-research/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://jaapharmsma.nl/writing/blind-scoring-ai-policy-research/nl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jaapharmsma.nl/writing/blind-scoring-ai-policy-research/"/>
+  </url>
+  <url>
+    <loc>https://jaapharmsma.nl/writing/blind-scoring-ai-policy-research/nl/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jaapharmsma.nl/writing/blind-scoring-ai-policy-research/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://jaapharmsma.nl/writing/blind-scoring-ai-policy-research/nl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jaapharmsma.nl/writing/blind-scoring-ai-policy-research/"/>
+  </url>
+  <url>
+    <loc>https://jaapharmsma.nl/writing/agent-rights-model/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jaapharmsma.nl/writing/agent-rights-model/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://jaapharmsma.nl/writing/agent-rights-model/nl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jaapharmsma.nl/writing/agent-rights-model/"/>
+  </url>
+  <url>
+    <loc>https://jaapharmsma.nl/writing/agent-rights-model/nl/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jaapharmsma.nl/writing/agent-rights-model/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://jaapharmsma.nl/writing/agent-rights-model/nl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jaapharmsma.nl/writing/agent-rights-model/"/>
+  </url>
 </urlset>

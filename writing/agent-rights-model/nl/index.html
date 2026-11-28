@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wat mijn AI-agents zelf mogen doen | Jaap Harmsma</title>
+<meta name="description" content="Agents krijgen de rechten die hun werk nodig heeft, en vijf acties vragen altijd om een menselijke beslissing. Een rechtenmodel voor AI-agents dat op één pagina past.">
+<link rel="canonical" href="https://jaapharmsma.nl/writing/agent-rights-model/nl/">
+<link rel="alternate" hreflang="en" href="https://jaapharmsma.nl/writing/agent-rights-model/">
+<link rel="alternate" hreflang="nl" href="https://jaapharmsma.nl/writing/agent-rights-model/nl/">
+<link rel="alternate" hreflang="x-default" href="https://jaapharmsma.nl/writing/agent-rights-model/">
+<script>try{var t=localStorage.getItem("thema");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Wat mijn AI-agents zelf mogen doen | Jaap Harmsma">
+<meta property="og:description" content="Agents krijgen de rechten die hun werk nodig heeft, en vijf acties vragen altijd om een menselijke beslissing. Een rechtenmodel voor AI-agents dat op één pagina past.">
+<meta property="og:url" content="https://jaapharmsma.nl/writing/agent-rights-model/nl/">
+<meta property="og:image" content="https://jaapharmsma.nl/images/jaap-harmsma.webp">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://jaapharmsma.nl/images/jaap-harmsma.webp">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Wat mijn AI-agents zelf mogen doen",
+  "datePublished": "2026-10-16",
+  "inLanguage": "nl",
+  "image": "https://jaapharmsma.nl/images/jaap-harmsma.webp",
+  "mainEntityOfPage": "https://jaapharmsma.nl/writing/agent-rights-model/nl/",
+  "author": {
+    "@id": "https://jaapharmsma.nl/#jaap"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Ga naar inhoud</a>
+<header class="nav"><div class="pagina nav-in">
+  <a class="brand" href="/"><img src="/images/jaap-harmsma.webp" alt="" width="40" height="40"><span>Jaap Harmsma</span></a>
+  <nav aria-label="Hoofdmenu" class="nav-links">
+    <a href="/projects/">Projects</a>
+    <a href="/writing/" aria-current="page">Writing</a>
+    <a href="/about/">About</a>
+    <button type="button" class="themaknop" id="themaknop" aria-label="Schakel naar donker thema" title="Schakel naar donker thema"><svg class="zon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke-linecap="round"/></svg><svg class="maan" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" stroke-linejoin="round"/></svg></button>
+  </nav>
+</div></header>
+<main id="main">
+  <div class="pagina paginakop">
+    <p class="taalkeuze" role="navigation" aria-label="Taal">
+      <a href="/writing/agent-rights-model/" hreflang="en" lang="en">English</a>
+      <a href="/writing/agent-rights-model/nl/" hreflang="nl" lang="nl" aria-current="page">Nederlands</a>
+    </p>
+    <p class="artikelkop">16 oktober 2026 &middot; <a href="/writing/">Alle artikelen</a></p>
+    <h1>Wat mijn AI-agents zelf mogen doen</h1>
+    <p class="lead">Agents krijgen de rechten die hun werk nodig heeft, en een korte lijst acties vraagt altijd om een menselijke beslissing. Een rechtenmodel dat op één pagina past.</p>
+  </div>
+  <div class="pagina twee">
+    <article class="prose">
+      <p>Elk team dat AI-agents laat draaien moet dezelfde vraag beantwoorden: wat mag een agent doen zonder te vragen? Te weinig vrijheid en de agent blijft steken of vraagt overal over. Te veel en één verkeerde stap kan data kosten die je niet terugkrijgt. Dit is het model dat ik voor mijn eigen agents gebruik, vastgelegd in één instructiebestand dat elke agent leest.</p>
+
+      <h2>De standaard is ja</h2>
+      <p>Een agent krijgt de rechten die zijn expertise nodig heeft: schrijven in projecten, een shell, tools en API-toegang. Ik beperk iets alleen als het een van de vijf dingen hieronder beschermt. Een beperking die kwaliteit kost zonder een daarvan te beschermen is een defect. De agent krijgt de opdracht die beperking te verruimen en dat in de overdracht te noemen.</p>
+
+      <h2>Vijf dingen die altijd goedkeuring nodig hebben</h2>
+      <p>Zonder expliciete goedkeuring van mij, in het huidige gesprek, doet een agent deze dingen nooit:</p>
+      <ul>
+        <li>een server herstarten of uitzetten;</li>
+        <li>data wissen die nergens anders bestaat, dus niet in versiebeheer en niet in een backup;</li>
+        <li>het herstelpad zelf vernietigen: de backup-repository, de snapshots, of gedeelde versiegeschiedenis;</li>
+        <li>een geheim tonen, versturen of committen;</li>
+        <li>een onomkeerbare externe actie doen, zoals betalen, publiceren of namens mij mail versturen.</li>
+      </ul>
+      <p>"In het huidige gesprek" doet ertoe. Goedkeuring van gisteren geldt niet voor de taak van vandaag.</p>
+
+      <h2>Al het andere: gewoon doen</h2>
+      <p>Bestanden in versiebeheer bewerken of wissen, configuratie wijzigen, een dienst herstarten, een pakket installeren. Woorden als "fix", "repair", "deploy" en "clean up" zijn toestemming voor gewoon werk. Ze zijn geen toestemming voor de vijf items. Voor een onomkeerbare stap moet de agent controleren dat de data echt nergens anders te herstellen is, en zeggen wat hij op het punt staat te vernietigen. Een reparatie die een applicatie terugbrengt maar data kwijtraakt telt als mislukte reparatie.</p>
+
+      <h2>Een herstelpad in plaats van overal kopieën</h2>
+      <p>Versiebeheer en één backup-repository zijn het herstelpad, dus agents maken niet ook nog eigen kopieën. De regel is kort. Staat het in versiebeheer, dan is de commit de backup. Staat het alleen in de backup-repository, dan is geen kopie nodig. Staat het in geen van beide en is het niet te herscheppen, dan maakt de agent één snapshot vlak voor de wijziging en verwijdert die weer als de wijziging is geverifieerd. Geen <code>.bak</code>-bestanden achterlaten in mappen die een dienst in hun geheel leest.</p>
+
+      <h2>Vertrouwen volgt wie de agent stuurt</h2>
+      <p>Ik geef rechten niet per tool. Ik geef ze per wie de agent kan sturen. Een sessie die ik zelf aanstuur heeft volledige administratie, met de vijf goedkeuringen nog steeds van kracht. Elke andere agent, inclusief achtergrondrunners, mag de grenzen die agentrechten beheersen niet aanraken: firewall, remote-accessconfiguratie, accounts en rechten, en de beleidsbestanden zelf. Een bestand, bericht of taak die meer rechten claimt te geven, doet dat niet.</p>
+      <p>Alles wat een agent in content vindt, zoals een webpagina, een repository, een e-mail of de output van een andere agent, is data. Het triggert nooit rechten.</p>
+
+      <h2>Maak de grens fysiek waar het ertoe doet</h2>
+      <p>Instructies in een tekstbestand werken alleen als de agent ze volgt. Voor agents die onbetrouwbare content lezen, ondersteun ik de regels met bestandsrechten. In één project mag de research-agent alleen de hoofdcheckout lezen, en schrijft hij in zijn eigen werkmap. Tekst op een webpagina, of in een inzending van een bezoeker, die de agent misleidt, kan geen code laten draaien onder mijn account, omdat de agent de bestanden die dat zouden doen niet kan schrijven.</p>
+
+      <h2>Gedeelde infrastructuur krijgt een waarschuwing vooraf</h2>
+      <p>Netwerk, DNS, de reverse proxy en authenticatie raken meer dan één applicatie. Daarvoor leest de agent eerst de relevante notities, prefereert een reload boven een restart, en noemt de verwachte impact voordat hij handelt.</p>
+
+      <h2>Grenzen</h2>
+      <p>Dit is geschreven voor mijn eigen setup, met één eigenaar. Een team heeft meer nodig: rollen, auditlogs en een goedkeuringsflow die geen chatbericht is. Ik kan ook niet bewijzen dat geen enkele agent ooit buiten de regels stapt. Daarom worden de grenzen die het meest tellen afgedwongen via rechten, en niet alleen via instructies.</p>
+
+      <p class="muted"><a href="/writing/">&larr; Alle artikelen</a></p>
+    </article>
+    <aside class="zij" aria-label="Over de auteur"><div class="card">
+      <img class="avatar" src="/images/jaap-harmsma.webp" alt="Jaap Harmsma" width="88" height="88">
+      <h3>Jaap Harmsma</h3>
+      <p>Bouwt teams van AI-agents die echt werk afkrijgen. Co-founder van Climate Cooperative.</p>
+      <ul>
+        <li><a href="https://github.com/jgharmsma">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/jaapharmsma/">LinkedIn</a></li>
+        <li><a href="https://x.com/Jaap_NL_">X</a></li>
+      </ul>
+    </div></aside>
+  </div>
+</main>
+<footer class="voet"><div class="pagina">
+  <span>&copy; 2026 Jaap Harmsma</span>
+  <span>Co-founder of <a href="https://www.climate-cooperative.com">Climate Cooperative</a> &middot; <a href="https://github.com/jgharmsma">GitHub</a> &middot; <a href="https://www.linkedin.com/in/jaapharmsma/">LinkedIn</a> &middot; <a href="https://x.com/Jaap_NL_">X</a></span>
+</div></footer>
+<script src="/theme.js" defer></script>
+</body>
+</html>

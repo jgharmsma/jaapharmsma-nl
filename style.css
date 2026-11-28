@@ -148,15 +148,12 @@ img { max-width: 100%; height: auto; }
 .zij li { margin-bottom: .35rem; }
 .artikelkop { color: var(--subtle); font-size: .9rem; margin-bottom: .5rem; }
 
-/* Taalkeuze op artikelen */
+/* Taalkeuze op artikelen (aparte EN/NL-URL's) */
 .taalkeuze { display: inline-flex; align-items: center; gap: .35rem; margin: 0 0 1rem; padding: .2rem; border: 1px solid var(--card-border); border-radius: .55rem; background: var(--card-bg); }
-.taalkeuze button { appearance: none; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: .85rem; font-weight: 600; padding: .35rem .7rem; border-radius: .4rem; cursor: pointer; }
-.taalkeuze button:hover { color: var(--foreground); background: var(--hover-bg); }
-.taalkeuze button[aria-pressed="true"] { color: var(--btn-fg); background: var(--btn-bg); }
-.taalkeuze button[aria-pressed="true"]:hover { color: var(--btn-fg); background: var(--btn-bg); opacity: .92; }
-html[lang="nl"] [data-lang-panel="en"] { display: none; }
-html[lang="nl"] [data-lang-panel="nl"] { display: block; }
-html[lang="nl"] [data-lang-panel="nl"][hidden] { display: block; }
+.taalkeuze a { color: var(--muted); font-size: .85rem; font-weight: 600; text-decoration: none; padding: .35rem .7rem; border-radius: .4rem; }
+.taalkeuze a:hover { color: var(--foreground); background: var(--hover-bg); }
+.taalkeuze a[aria-current="page"] { color: var(--btn-fg); background: var(--btn-bg); }
+.taalkeuze a[aria-current="page"]:hover { color: var(--btn-fg); background: var(--btn-bg); opacity: .92; }
 
 /* Afbeelding met bijschrift */
 figure.kader { margin: 0 0 2rem; }
