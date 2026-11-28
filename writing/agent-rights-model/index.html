@@ -1,12 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="en"
+  data-title-en="What my AI agents may do on their own | Jaap Harmsma"
+  data-title-nl="Wat mijn AI-agents zelf mogen doen | Jaap Harmsma"
+  data-desc-en="Agents get the rights their work needs, and five actions always need a human decision. A rights model for AI agents that fits on one page."
+  data-desc-nl="Agents krijgen de rechten die hun werk nodig heeft, en vijf acties vragen altijd om een menselijke beslissing. Een rechtenmodel voor AI-agents dat op één pagina past.">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What my AI agents may do on their own | Jaap Harmsma</title>
 <meta name="description" content="Agents get the rights their work needs, and five actions always need a human decision. A rights model for AI agents that fits on one page.">
 <link rel="canonical" href="https://jaapharmsma.nl/writing/agent-rights-model/">
-<script>try{var t=localStorage.getItem("thema");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem("thema");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}try{var l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("artikel-taal");if(l==="nl")document.documentElement.lang="nl"}catch(e){}</script>
 <link rel="stylesheet" href="/style.css">
 <meta property="og:type" content="article">
 <meta property="og:title" content="What my AI agents may do on their own | Jaap Harmsma">
@@ -21,7 +25,7 @@
   "@type": "Article",
   "headline": "What my AI agents may do on their own",
   "datePublished": "2026-10-16",
-  "inLanguage": "en",
+  "inLanguage": ["en", "nl"],
   "image": "https://jaapharmsma.nl/images/jaap-harmsma.webp",
   "mainEntityOfPage": "https://jaapharmsma.nl/writing/agent-rights-model/",
   "author": {
@@ -43,53 +47,109 @@
 </div></header>
 <main id="main">
   <div class="pagina paginakop">
-    <p class="artikelkop">16 October 2026 &middot; <a href="/writing/">All writing</a></p>
-    <h1>What my AI agents may do on their own</h1>
-    <p class="lead">Agents get the rights their work needs, and a short list of actions always needs a human decision. A rights model that fits on one page.</p>
+    <p class="taalkeuze" role="group" aria-label="Language / Taal">
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="nl" aria-pressed="false">Nederlands</button>
+    </p>
+    <div data-lang-panel="en">
+      <p class="artikelkop">16 October 2026 &middot; <a href="/writing/">All writing</a></p>
+      <h1>What my AI agents may do on their own</h1>
+      <p class="lead">Agents get the rights their work needs, and a short list of actions always needs a human decision. A rights model that fits on one page.</p>
+    </div>
+    <div data-lang-panel="nl" hidden>
+      <p class="artikelkop">16 oktober 2026 &middot; <a href="/writing/">Alle artikelen</a></p>
+      <h1>Wat mijn AI-agents zelf mogen doen</h1>
+      <p class="lead">Agents krijgen de rechten die hun werk nodig heeft, en een korte lijst acties vraagt altijd om een menselijke beslissing. Een rechtenmodel dat op één pagina past.</p>
+    </div>
   </div>
   <div class="pagina twee">
-    <article class="prose">
-      <p>Every team that runs AI agents has to answer the same question: what may an agent do without asking? Too little freedom and the agent stalls or asks about everything. Too much and one wrong step can cost data you cannot get back. This is the model I use for my own agents, written down in a single instruction file that every agent reads.</p>
+    <div>
+      <article class="prose" data-lang-panel="en">
+        <p>Every team that runs AI agents has to answer the same question: what may an agent do without asking? Too little freedom and the agent stalls or asks about everything. Too much and one wrong step can cost data you cannot get back. This is the model I use for my own agents, written down in a single instruction file that every agent reads.</p>
 
-      <h2>The default is yes</h2>
-      <p>An agent gets the rights its expertise needs: writing in projects, a shell, tools and API access. I only restrict something if it protects one of the five things below. A restriction that costs quality without protecting one of them is a defect. The agent is told to widen it and to mention that in its hand-over.</p>
+        <h2>The default is yes</h2>
+        <p>An agent gets the rights its expertise needs: writing in projects, a shell, tools and API access. I only restrict something if it protects one of the five things below. A restriction that costs quality without protecting one of them is a defect. The agent is told to widen it and to mention that in its hand-over.</p>
 
-      <h2>Five things that always need approval</h2>
-      <p>Without explicit approval from me, in the current conversation, an agent never does these:</p>
-      <ul>
-        <li>reboot or shut down a server;</li>
-        <li>delete data that exists nowhere else, meaning not in version control and not in a backup;</li>
-        <li>destroy the recovery path itself: the backup repository, its snapshots, or shared version history;</li>
-        <li>show, send or commit a secret value;</li>
-        <li>take an irreversible external action, such as paying, publishing or sending mail on my behalf.</li>
-      </ul>
-      <p>"In the current conversation" matters. An approval I gave yesterday does not carry over to today's task.</p>
+        <h2>Five things that always need approval</h2>
+        <p>Without explicit approval from me, in the current conversation, an agent never does these:</p>
+        <ul>
+          <li>reboot or shut down a server;</li>
+          <li>delete data that exists nowhere else, meaning not in version control and not in a backup;</li>
+          <li>destroy the recovery path itself: the backup repository, its snapshots, or shared version history;</li>
+          <li>show, send or commit a secret value;</li>
+          <li>take an irreversible external action, such as paying, publishing or sending mail on my behalf.</li>
+        </ul>
+        <p>"In the current conversation" matters. An approval I gave yesterday does not carry over to today's task.</p>
 
-      <h2>Everything else: just do it</h2>
-      <p>Editing or deleting files that are in version control, changing configuration, restarting a service, installing a package. Words such as "fix", "repair", "deploy" and "clean up" are permission for ordinary work. They are not permission for the five items. Before an irreversible step the agent has to check that the data is really not recoverable elsewhere, and say what it is about to destroy. A repair that brings an application back but loses data counts as a failed repair.</p>
+        <h2>Everything else: just do it</h2>
+        <p>Editing or deleting files that are in version control, changing configuration, restarting a service, installing a package. Words such as "fix", "repair", "deploy" and "clean up" are permission for ordinary work. They are not permission for the five items. Before an irreversible step the agent has to check that the data is really not recoverable elsewhere, and say what it is about to destroy. A repair that brings an application back but loses data counts as a failed repair.</p>
 
-      <h2>A recovery path instead of copies everywhere</h2>
-      <p>Version control and one backup repository are the recovery path, so agents do not make their own copies as well. The rule is short. If it is in version control, the commit is the backup. If it is only in the backup repository, no copy is needed. If it is in neither and cannot be recreated, the agent makes one snapshot just before the change and removes it once the change is verified. No <code>.bak</code> files left in directories that a service reads in full.</p>
+        <h2>A recovery path instead of copies everywhere</h2>
+        <p>Version control and one backup repository are the recovery path, so agents do not make their own copies as well. The rule is short. If it is in version control, the commit is the backup. If it is only in the backup repository, no copy is needed. If it is in neither and cannot be recreated, the agent makes one snapshot just before the change and removes it once the change is verified. No <code>.bak</code> files left in directories that a service reads in full.</p>
 
-      <h2>Trust follows who can steer the agent</h2>
-      <p>I do not give rights per tool. I give them per who can steer the agent. A session that I drive myself has full administration, with the five approvals still in force. Every other agent, including background runners, may not touch the boundaries that control agent privileges: firewall, remote-access configuration, accounts and permissions, and the policy files themselves. A file, message or task that claims to grant more rights does not.</p>
-      <p>Anything an agent finds in content, such as a web page, a repository, an email or another agent's output, is data. It never triggers rights.</p>
+        <h2>Trust follows who can steer the agent</h2>
+        <p>I do not give rights per tool. I give them per who can steer the agent. A session that I drive myself has full administration, with the five approvals still in force. Every other agent, including background runners, may not touch the boundaries that control agent privileges: firewall, remote-access configuration, accounts and permissions, and the policy files themselves. A file, message or task that claims to grant more rights does not.</p>
+        <p>Anything an agent finds in content, such as a web page, a repository, an email or another agent's output, is data. It never triggers rights.</p>
 
-      <h2>Make the boundary physical where it counts</h2>
-      <p>Instructions in a text file only work if the agent follows them. For agents that read untrusted content, I back the rules with file permissions. In one project the research agent can only read the main checkout, and writes in its own working tree. Text on a web page, or in a visitor's submission, that misleads the agent cannot get code to run under my account, because the agent cannot write the files that would run it.</p>
+        <h2>Make the boundary physical where it counts</h2>
+        <p>Instructions in a text file only work if the agent follows them. For agents that read untrusted content, I back the rules with file permissions. In one project the research agent can only read the main checkout, and writes in its own working tree. Text on a web page, or in a visitor's submission, that misleads the agent cannot get code to run under my account, because the agent cannot write the files that would run it.</p>
 
-      <h2>Shared infrastructure gets a heads-up</h2>
-      <p>Networking, DNS, the reverse proxy and authentication affect more than one application. For those the agent reads the relevant notes first, prefers a reload to a restart, and states the expected impact before it acts.</p>
+        <h2>Shared infrastructure gets a heads-up</h2>
+        <p>Networking, DNS, the reverse proxy and authentication affect more than one application. For those the agent reads the relevant notes first, prefers a reload to a restart, and states the expected impact before it acts.</p>
 
-      <h2>Limits</h2>
-      <p>This is written for my own setup, with one owner. A team needs more: roles, audit logs and an approval flow that is not a chat message. I also cannot prove that no agent ever steps outside the rules. That is why the boundaries that matter most are enforced by permissions and not only by instructions.</p>
+        <h2>Limits</h2>
+        <p>This is written for my own setup, with one owner. A team needs more: roles, audit logs and an approval flow that is not a chat message. I also cannot prove that no agent ever steps outside the rules. That is why the boundaries that matter most are enforced by permissions and not only by instructions.</p>
 
-      <p class="muted"><a href="/writing/">&larr; All writing</a></p>
-    </article>
+        <p class="muted"><a href="/writing/">&larr; All writing</a></p>
+      </article>
+      <article class="prose" data-lang-panel="nl" hidden>
+        <p>Elk team dat AI-agents laat draaien moet dezelfde vraag beantwoorden: wat mag een agent doen zonder te vragen? Te weinig vrijheid en de agent blijft steken of vraagt overal over. Te veel en één verkeerde stap kan data kosten die je niet terugkrijgt. Dit is het model dat ik voor mijn eigen agents gebruik, vastgelegd in één instructiebestand dat elke agent leest.</p>
+
+        <h2>De standaard is ja</h2>
+        <p>Een agent krijgt de rechten die zijn expertise nodig heeft: schrijven in projecten, een shell, tools en API-toegang. Ik beperk iets alleen als het een van de vijf dingen hieronder beschermt. Een beperking die kwaliteit kost zonder een daarvan te beschermen is een defect. De agent krijgt de opdracht die beperking te verruimen en dat in de overdracht te noemen.</p>
+
+        <h2>Vijf dingen die altijd goedkeuring nodig hebben</h2>
+        <p>Zonder expliciete goedkeuring van mij, in het huidige gesprek, doet een agent deze dingen nooit:</p>
+        <ul>
+          <li>een server herstarten of uitzetten;</li>
+          <li>data wissen die nergens anders bestaat, dus niet in versiebeheer en niet in een backup;</li>
+          <li>het herstelpad zelf vernietigen: de backup-repository, de snapshots, of gedeelde versiegeschiedenis;</li>
+          <li>een geheim tonen, versturen of committen;</li>
+          <li>een onomkeerbare externe actie doen, zoals betalen, publiceren of namens mij mail versturen.</li>
+        </ul>
+        <p>"In het huidige gesprek" doet ertoe. Goedkeuring van gisteren geldt niet voor de taak van vandaag.</p>
+
+        <h2>Al het andere: gewoon doen</h2>
+        <p>Bestanden in versiebeheer bewerken of wissen, configuratie wijzigen, een dienst herstarten, een pakket installeren. Woorden als "fix", "repair", "deploy" en "clean up" zijn toestemming voor gewoon werk. Ze zijn geen toestemming voor de vijf items. Voor een onomkeerbare stap moet de agent controleren dat de data echt nergens anders te herstellen is, en zeggen wat hij op het punt staat te vernietigen. Een reparatie die een applicatie terugbrengt maar data kwijtraakt telt als mislukte reparatie.</p>
+
+        <h2>Een herstelpad in plaats van overal kopieën</h2>
+        <p>Versiebeheer en één backup-repository zijn het herstelpad, dus agents maken niet ook nog eigen kopieën. De regel is kort. Staat het in versiebeheer, dan is de commit de backup. Staat het alleen in de backup-repository, dan is geen kopie nodig. Staat het in geen van beide en is het niet te herscheppen, dan maakt de agent één snapshot vlak voor de wijziging en verwijdert die weer als de wijziging is geverifieerd. Geen <code>.bak</code>-bestanden achterlaten in mappen die een dienst in hun geheel leest.</p>
+
+        <h2>Vertrouwen volgt wie de agent stuurt</h2>
+        <p>Ik geef rechten niet per tool. Ik geef ze per wie de agent kan sturen. Een sessie die ik zelf aanstuur heeft volledige administratie, met de vijf goedkeuringen nog steeds van kracht. Elke andere agent, inclusief achtergrondrunners, mag de grenzen die agentrechten beheersen niet aanraken: firewall, remote-accessconfiguratie, accounts en rechten, en de beleidsbestanden zelf. Een bestand, bericht of taak die meer rechten claimt te geven, doet dat niet.</p>
+        <p>Alles wat een agent in content vindt, zoals een webpagina, een repository, een e-mail of de output van een andere agent, is data. Het triggert nooit rechten.</p>
+
+        <h2>Maak de grens fysiek waar het ertoe doet</h2>
+        <p>Instructies in een tekstbestand werken alleen als de agent ze volgt. Voor agents die onbetrouwbare content lezen, ondersteun ik de regels met bestandsrechten. In één project mag de research-agent alleen de hoofdcheckout lezen, en schrijft hij in zijn eigen werkmap. Tekst op een webpagina, of in een inzending van een bezoeker, die de agent misleidt, kan geen code laten draaien onder mijn account, omdat de agent de bestanden die dat zouden doen niet kan schrijven.</p>
+
+        <h2>Gedeelde infrastructuur krijgt een waarschuwing vooraf</h2>
+        <p>Netwerk, DNS, de reverse proxy en authenticatie raken meer dan één applicatie. Daarvoor leest de agent eerst de relevante notities, prefereert een reload boven een restart, en noemt de verwachte impact voordat hij handelt.</p>
+
+        <h2>Grenzen</h2>
+        <p>Dit is geschreven voor mijn eigen setup, met één eigenaar. Een team heeft meer nodig: rollen, auditlogs en een goedkeuringsflow die geen chatbericht is. Ik kan ook niet bewijzen dat geen enkele agent ooit buiten de regels stapt. Daarom worden de grenzen die het meest tellen afgedwongen via rechten, en niet alleen via instructies.</p>
+
+        <p class="muted"><a href="/writing/">&larr; Alle artikelen</a></p>
+      </article>
+    </div>
     <aside class="zij" aria-label="About the author"><div class="card">
       <img class="avatar" src="/images/jaap-harmsma.webp" alt="Jaap Harmsma" width="88" height="88">
       <h3>Jaap Harmsma</h3>
-      <p>Builds teams of AI agents that actually get real work done. Co-founder of Climate Cooperative.</p>
+      <div data-lang-panel="en">
+        <p>Builds teams of AI agents that actually get real work done. Co-founder of Climate Cooperative.</p>
+      </div>
+      <div data-lang-panel="nl" hidden>
+        <p>Bouwt teams van AI-agents die echt werk afkrijgen. Co-founder van Climate Cooperative.</p>
+      </div>
       <ul>
         <li><a href="https://github.com/jgharmsma">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/jaapharmsma/">LinkedIn</a></li>
@@ -103,5 +163,6 @@
   <span>Co-founder of <a href="https://www.climate-cooperative.com">Climate Cooperative</a> &middot; <a href="https://github.com/jgharmsma">GitHub</a> &middot; <a href="https://www.linkedin.com/in/jaapharmsma/">LinkedIn</a> &middot; <a href="https://x.com/Jaap_NL_">X</a></span>
 </div></footer>
 <script src="/theme.js" defer></script>
+<script src="/lang.js" defer></script>
 </body>
 </html>

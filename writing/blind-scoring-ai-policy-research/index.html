@@ -1,12 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="en"
+  data-title-en="How I make AI policy research checkable with blind scoring | Jaap Harmsma"
+  data-title-nl="Hoe ik AI-beleidsonderzoek controleerbaar maak met blind scoren | Jaap Harmsma"
+  data-desc-en="An AI that scores policy also knows who proposed it. How PolitiekCorrect uses a neutral template, a blind repository, independent runs and a mirror test, and what that does not prove."
+  data-desc-nl="Een AI die beleid scoort kent ook wie het voorstelde. Hoe PolitiekCorrect een neutraal sjabloon, een blinde repository, onafhankelijke runs en een spiegeltest gebruikt, en wat dat niet bewijst.">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How I make AI policy research checkable with blind scoring | Jaap Harmsma</title>
 <meta name="description" content="An AI that scores policy also knows who proposed it. How PolitiekCorrect uses a neutral template, a blind repository, independent runs and a mirror test, and what that does not prove.">
 <link rel="canonical" href="https://jaapharmsma.nl/writing/blind-scoring-ai-policy-research/">
-<script>try{var t=localStorage.getItem("thema");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem("thema");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}try{var l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("artikel-taal");if(l==="nl")document.documentElement.lang="nl"}catch(e){}</script>
 <link rel="stylesheet" href="/style.css">
 <meta property="og:type" content="article">
 <meta property="og:title" content="How I make AI policy research checkable with blind scoring | Jaap Harmsma">
@@ -21,7 +25,7 @@
   "@type": "Article",
   "headline": "How I make AI policy research checkable with blind scoring",
   "datePublished": "2026-11-02",
-  "inLanguage": "en",
+  "inLanguage": ["en", "nl"],
   "image": "https://jaapharmsma.nl/images/jaap-harmsma.webp",
   "mainEntityOfPage": "https://jaapharmsma.nl/writing/blind-scoring-ai-policy-research/",
   "author": {
@@ -43,49 +47,101 @@
 </div></header>
 <main id="main">
   <div class="pagina paginakop">
-    <p class="artikelkop">2 November 2026 &middot; <a href="/writing/">All writing</a></p>
-    <h1>How I make AI policy research checkable with blind scoring</h1>
-    <p class="lead">An AI that scores policy also knows who proposed it. Blind scoring, independent runs and a mirror test make that visible and measurable.</p>
+    <p class="taalkeuze" role="group" aria-label="Language / Taal">
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="nl" aria-pressed="false">Nederlands</button>
+    </p>
+    <div data-lang-panel="en">
+      <p class="artikelkop">2 November 2026 &middot; <a href="/writing/">All writing</a></p>
+      <h1>How I make AI policy research checkable with blind scoring</h1>
+      <p class="lead">An AI that scores policy also knows who proposed it. Blind scoring, independent runs and a mirror test make that visible and measurable.</p>
+    </div>
+    <div data-lang-panel="nl" hidden>
+      <p class="artikelkop">2 november 2026 &middot; <a href="/writing/">Alle artikelen</a></p>
+      <h1>Hoe ik AI-beleidsonderzoek controleerbaar maak met blind scoren</h1>
+      <p class="lead">Een AI die beleid scoort kent ook wie het voorstelde. Blind scoren, onafhankelijke runs en een spiegeltest maken dat zichtbaar en meetbaar.</p>
+    </div>
   </div>
   <div class="pagina twee">
-    <article class="prose">
-      <p>When an AI agent scores a policy measure, it does not only read the measure. It also recognises it. A model that knows a measure and the party behind it may end up scoring the label instead of the effect. I cannot remove that risk, but in <a href="https://politiekcorrect.com">PolitiekCorrect</a> I can make it harder to happen and measurable when it does.</p>
+    <div>
+      <article class="prose" data-lang-panel="en">
+        <p>When an AI agent scores a policy measure, it does not only read the measure. It also recognises it. A model that knows a measure and the party behind it may end up scoring the label instead of the effect. I cannot remove that risk, but in <a href="https://politiekcorrect.com">PolitiekCorrect</a> I can make it harder to happen and measurable when it does.</p>
 
-      <h2>1. Separate the jobs</h2>
-      <p>Collecting measures and scoring them are different agent runs. The agent that builds the inventory, with each measure's origin and cost, never scores anything. The scorer never sees that inventory.</p>
+        <h2>1. Separate the jobs</h2>
+        <p>Collecting measures and scoring them are different agent runs. The agent that builds the inventory, with each measure's origin and cost, never scores anything. The scorer never sees that inventory.</p>
 
-      <h2>2. Rewrite every measure in a neutral template</h2>
-      <p>Before scoring, each measure is rewritten in a fixed template: instrument, target group, scope, cost and duration. The methodology gives the example. Not "a rent freeze to protect tenants", but "a statutory cap of 0% on the annual rent increase for mid-market rental homes, for three years". The effect stays, the party language goes.</p>
+        <h2>2. Rewrite every measure in a neutral template</h2>
+        <p>Before scoring, each measure is rewritten in a fixed template: instrument, target group, scope, cost and duration. The methodology gives the example. Not "a rent freeze to protect tenants", but "a statutory cap of 0% on the annual rent increase for mid-market rental homes, for three years". The effect stays, the party language goes.</p>
 
-      <h2>3. Score in a blind repository</h2>
-      <p>The scorers work in a separate repository that holds only the neutral template, the goals for that sub-theme, an extract of the methodology and the assignment. There is no origin, and nothing that says whether a measure is current policy.</p>
-      <ul>
-        <li>The key that maps the anonymous labels (S01, S02, and so on) back to the real measures stays in the main repository and never goes to the blind one.</li>
-        <li>The order is shuffled with a fixed seed per sub-theme, so current policy does not come first.</li>
-        <li>A check script has to pass before anything is sent. It fails on party names, mentions of the cabinet or coalition, measure IDs, origin names from the inventory, text aimed at an AI, and missing or duplicate measures.</li>
-      </ul>
+        <h2>3. Score in a blind repository</h2>
+        <p>The scorers work in a separate repository that holds only the neutral template, the goals for that sub-theme, an extract of the methodology and the assignment. There is no origin, and nothing that says whether a measure is current policy.</p>
+        <ul>
+          <li>The key that maps the anonymous labels (S01, S02, and so on) back to the real measures stays in the main repository and never goes to the blind one.</li>
+          <li>The order is shuffled with a fixed seed per sub-theme, so current policy does not come first.</li>
+          <li>A check script has to pass before anything is sent. It fails on party names, mentions of the cabinet or coalition, measure IDs, origin names from the inventory, text aimed at an AI, and missing or duplicate measures.</li>
+        </ul>
 
-      <h2>4. Run it several times, then mirror it</h2>
-      <p>Three independent scoring runs score the same template. A fourth, the mirror run, takes at least two measures with an opposite political colour and scores them again, written with the political coding reversed. I measure the difference with the original scores. A systematic difference counts as uncertainty and goes into the review report.</p>
+        <h2>4. Run it several times, then mirror it</h2>
+        <p>Three independent scoring runs score the same template. A fourth, the mirror run, takes at least two measures with an opposite political colour and scores them again, written with the political coding reversed. I measure the difference with the original scores. A systematic difference counts as uncertainty and goes into the review report.</p>
 
-      <h2>5. Let code do the numbers</h2>
-      <p>No agent computes a score. The calculation model is code, and for every scoring run I record the model, the date and a hash of the instructions. Any score on the site can be reproduced from its dossier.</p>
+        <h2>5. Let code do the numbers</h2>
+        <p>No agent computes a score. The calculation model is code, and for every scoring run I record the model, the date and a hash of the instructions. Any score on the site can be reproduced from its dossier.</p>
 
-      <h2>6. Add an independent reviewer</h2>
-      <p>A separate agent has to approve every frame, dossier and public text. It runs on a model from a different provider than the scorers. I still weight the mechanical checks above the reviewer's opinion, because the mistakes of two models can correlate.</p>
+        <h2>6. Add an independent reviewer</h2>
+        <p>A separate agent has to approve every frame, dossier and public text. It runs on a model from a different provider than the scorers. I still weight the mechanical checks above the reviewer's opinion, because the mistakes of two models can correlate.</p>
 
-      <h2>What this does not prove</h2>
-      <p>None of this is a guarantee. The methodology says so itself: a model may still recognise a famous measure from its content alone. The mirror test measures a difference between two framings. It does not show that bias is absent. And the value choices, such as which goals count and how they are weighted, remain choices. They are written down in the methodology and tested for sensitivity, not hidden.</p>
+        <h2>What this does not prove</h2>
+        <p>None of this is a guarantee. The methodology says so itself: a model may still recognise a famous measure from its content alone. The mirror test measures a difference between two framings. It does not show that bias is absent. And the value choices, such as which goals count and how they are weighted, remain choices. They are written down in the methodology and tested for sensitivity, not hidden.</p>
 
-      <h2>Check it yourself</h2>
-      <p>The methodology, the agent instructions and the research data are public. The blind-repository check is in <a href="https://github.com/jgharmsma/politiek-correct/blob/main/scripts/blind.py"><code>scripts/blind.py</code></a>, the safeguards against bias are in chapter 8 of the <a href="https://github.com/jgharmsma/politiek-correct/blob/main/docs/methodiek.md">methodology</a> (in Dutch), and the dossiers are in <a href="https://github.com/jgharmsma/politiek-correct/tree/main/onderzoek"><code>onderzoek/</code></a>.</p>
+        <h2>Check it yourself</h2>
+        <p>The methodology, the agent instructions and the research data are public. The blind-repository check is in <a href="https://github.com/jgharmsma/politiek-correct/blob/main/scripts/blind.py"><code>scripts/blind.py</code></a>, the safeguards against bias are in chapter 8 of the <a href="https://github.com/jgharmsma/politiek-correct/blob/main/docs/methodiek.md">methodology</a> (in Dutch), and the dossiers are in <a href="https://github.com/jgharmsma/politiek-correct/tree/main/onderzoek"><code>onderzoek/</code></a>.</p>
 
-      <p class="muted"><a href="/writing/">&larr; All writing</a></p>
-    </article>
+        <p class="muted"><a href="/writing/">&larr; All writing</a></p>
+      </article>
+      <article class="prose" data-lang-panel="nl" hidden>
+        <p>Als een AI-agent een beleidsmaatregel scoort, leest hij niet alleen de maatregel. Hij herkent hem ook. Een model dat een maatregel en de partij erachter kent, kan eindigen met het scoren van het etiket in plaats van het effect. Dat risico kan ik niet wegnemen, maar in <a href="https://politiekcorrect.com">PolitiekCorrect</a> kan ik het moeilijker maken dat het gebeurt, en meetbaar maken wanneer het gebeurt.</p>
+
+        <h2>1. Scheid de taken</h2>
+        <p>Maatregelen verzamelen en ze scoren zijn verschillende agentruns. De agent die de inventaris bouwt, met herkomst en kosten van elke maatregel, scoort nooit iets. De scorer ziet die inventaris nooit.</p>
+
+        <h2>2. Schrijf elke maatregel om in een neutraal sjabloon</h2>
+        <p>Voor het scoren wordt elke maatregel herschreven in een vast sjabloon: instrument, doelgroep, bereik, kosten en duur. De methodiek geeft het voorbeeld. Niet "een huurstop om huurders te beschermen", maar "een wettelijk plafond van 0% op de jaarlijkse huurverhoging voor middenhuurwoningen, voor drie jaar". Het effect blijft, de partijtaal verdwijnt.</p>
+
+        <h2>3. Score in een blinde repository</h2>
+        <p>De scorers werken in een aparte repository die alleen het neutrale sjabloon, de doelen voor dat subthema, een uittreksel van de methodiek en de opdracht bevat. Er is geen herkomst, en niets dat zegt of een maatregel huidig beleid is.</p>
+        <ul>
+          <li>De sleutel die de anonieme labels (S01, S02, enzovoort) terugkoppelt naar de echte maatregelen blijft in de hoofdrepository en gaat nooit naar de blinde.</li>
+          <li>De volgorde wordt geschud met een vaste seed per subthema, zodat huidig beleid niet als eerste komt.</li>
+          <li>Een checkscript moet slagen voordat er iets wordt verstuurd. Het faalt op partijnamen, vermeldingen van het kabinet of de coalitie, maatregel-ID's, herkomstnamen uit de inventaris, tekst gericht aan een AI, en ontbrekende of dubbele maatregelen.</li>
+        </ul>
+
+        <h2>4. Draai het meerdere keren, spiegel het daarna</h2>
+        <p>Drie onafhankelijke scoringruns scoren hetzelfde sjabloon. Een vierde, de spiegelrun, neemt minstens twee maatregelen met een tegengestelde politieke kleur en scoort ze opnieuw, geschreven met de politieke codering omgekeerd. Ik meet het verschil met de oorspronkelijke scores. Een systematisch verschil telt als onzekerheid en gaat het reviewrapport in.</p>
+
+        <h2>5. Laat code de cijfers doen</h2>
+        <p>Geen agent berekent een score. Het rekenmodel is code, en voor elke scoringrun leg ik het model, de datum en een hash van de instructies vast. Elke score op de site is te reproduceren vanuit het dossier.</p>
+
+        <h2>6. Voeg een onafhankelijke reviewer toe</h2>
+        <p>Een aparte agent moet elk frame, dossier en publieke tekst goedkeuren. Die draait op een model van een andere provider dan de scorers. Ik weeg de mechanische checks nog steeds zwaarder dan de mening van de reviewer, omdat de fouten van twee modellen kunnen correleren.</p>
+
+        <h2>Wat dit niet bewijst</h2>
+        <p>Niets hiervan is een garantie. De methodiek zegt dat zelf: een model kan een bekende maatregel nog steeds herkennen aan de inhoud alleen. De spiegeltest meet een verschil tussen twee framings. Hij toont niet dat bias afwezig is. En de waardekeuzes, zoals welke doelen meetellen en hoe ze worden gewogen, blijven keuzes. Ze staan in de methodiek en worden op gevoeligheid getest, niet verborgen.</p>
+
+        <h2>Controleer het zelf</h2>
+        <p>De methodiek, de agentinstructies en de onderzoeksdata zijn openbaar. De check op de blinde repository staat in <a href="https://github.com/jgharmsma/politiek-correct/blob/main/scripts/blind.py"><code>scripts/blind.py</code></a>, de waarborgen tegen bias in hoofdstuk 8 van de <a href="https://github.com/jgharmsma/politiek-correct/blob/main/docs/methodiek.md">methodiek</a>, en de dossiers in <a href="https://github.com/jgharmsma/politiek-correct/tree/main/onderzoek"><code>onderzoek/</code></a>.</p>
+
+        <p class="muted"><a href="/writing/">&larr; Alle artikelen</a></p>
+      </article>
+    </div>
     <aside class="zij" aria-label="About the author"><div class="card">
       <img class="avatar" src="/images/jaap-harmsma.webp" alt="Jaap Harmsma" width="88" height="88">
       <h3>Jaap Harmsma</h3>
-      <p>Builds teams of AI agents that actually get real work done. Co-founder of Climate Cooperative.</p>
+      <div data-lang-panel="en">
+        <p>Builds teams of AI agents that actually get real work done. Co-founder of Climate Cooperative.</p>
+      </div>
+      <div data-lang-panel="nl" hidden>
+        <p>Bouwt teams van AI-agents die echt werk afkrijgen. Co-founder van Climate Cooperative.</p>
+      </div>
       <ul>
         <li><a href="https://github.com/jgharmsma">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/jaapharmsma/">LinkedIn</a></li>
@@ -99,5 +155,6 @@
   <span>Co-founder of <a href="https://www.climate-cooperative.com">Climate Cooperative</a> &middot; <a href="https://github.com/jgharmsma">GitHub</a> &middot; <a href="https://www.linkedin.com/in/jaapharmsma/">LinkedIn</a> &middot; <a href="https://x.com/Jaap_NL_">X</a></span>
 </div></footer>
 <script src="/theme.js" defer></script>
+<script src="/lang.js" defer></script>
 </body>
 </html>
