@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opleiden voor softwareontwikkeling mét AI | Jaap Harmsma</title>
+<meta name="description" content="Een visie en pilotvoorstel voor het mbo: AI niet verbieden maar verwachten, de lat hoger leggen, systeembegrip boven codebegrip, specification engineering, en toetsen met Build, Break, Defend.">
+<link rel="canonical" href="https://jaapharmsma.nl/writing/training-developers-with-ai/nl/">
+<link rel="alternate" hreflang="en" href="https://jaapharmsma.nl/writing/training-developers-with-ai/">
+<link rel="alternate" hreflang="nl" href="https://jaapharmsma.nl/writing/training-developers-with-ai/nl/">
+<link rel="alternate" hreflang="x-default" href="https://jaapharmsma.nl/writing/training-developers-with-ai/">
+<script>try{var t=localStorage.getItem("thema");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Opleiden voor softwareontwikkeling mét AI | Jaap Harmsma">
+<meta property="og:description" content="AI niet verbieden maar verwachten, en de lat hoger leggen. Een visie en pilotvoorstel voor mbo-softwareopleidingen.">
+<meta property="og:url" content="https://jaapharmsma.nl/writing/training-developers-with-ai/nl/">
+<meta property="og:image" content="https://jaapharmsma.nl/images/jaap-harmsma.webp">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://jaapharmsma.nl/images/jaap-harmsma.webp">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Opleiden voor softwareontwikkeling mét AI",
+  "datePublished": "2026-10-07",
+  "inLanguage": "nl",
+  "image": "https://jaapharmsma.nl/images/jaap-harmsma.webp",
+  "mainEntityOfPage": "https://jaapharmsma.nl/writing/training-developers-with-ai/nl/",
+  "author": {
+    "@id": "https://jaapharmsma.nl/#jaap"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Ga naar inhoud</a>
+<header class="nav"><div class="pagina nav-in">
+  <a class="brand" href="/"><img src="/images/jaap-harmsma.webp" alt="" width="40" height="40"><span>Jaap Harmsma</span></a>
+  <nav aria-label="Hoofdmenu" class="nav-links">
+    <a href="/projects/">Projects</a>
+    <a href="/writing/" aria-current="page">Writing</a>
+    <a href="/about/">About</a>
+    <button type="button" class="themaknop" id="themaknop" aria-label="Schakel naar donker thema" title="Schakel naar donker thema"><svg class="zon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke-linecap="round"/></svg><svg class="maan" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" stroke-linejoin="round"/></svg></button>
+  </nav>
+</div></header>
+<main id="main">
+  <div class="pagina paginakop">
+    <p class="taalkeuze" role="navigation" aria-label="Taal">
+      <a href="/writing/training-developers-with-ai/" hreflang="en" lang="en">English</a>
+      <a href="/writing/training-developers-with-ai/nl/" hreflang="nl" lang="nl" aria-current="page">Nederlands</a>
+    </p>
+    <p class="artikelkop">7 oktober 2026 &middot; <a href="/writing/">Alle artikelen</a></p>
+    <h1>Opleiden voor softwareontwikkeling mét AI</h1>
+    <p class="lead">Het antwoord van het onderwijs op coding agents is niet AI verbieden, maar AI verwachten en de lat hoger leggen. Een visie en een voorstel voor een kleine pilot in het mbo.</p>
+  </div>
+  <div class="pagina twee">
+    <article class="prose">
+      <p>AI is niet meer weg te denken uit softwareontwikkeling. Werkgevers verwachten nu al aantoonbare ervaring met AI en coding agents, en een developer die zonder AI werkt is voor veel bedrijven simpelweg te traag. AI maakt het vak niet overbodig, maar verandert het ingrijpend: het werk verschuift van zelf code schrijven naar het aansturen van agents die de code uitwerken. Technische kennis blijft essentieel, met een ander doel: begrijpen hoe systemen werken, zodat je de juiste vragen stelt en herkent waar AI fouten maakt.</p>
+      <p>Dit artikel is gebaseerd op een werkdocument dat ik schreef voor mbo-4-opleidingen Software Development. Het is bedoeld als startpunt voor een gesprek met opleidingen en werkveld, niet als afgerond plan.</p>
+
+      <h2>Twee curricula</h2>
+      <p>Studenten gebruiken AI al volop, ook waar het officieel niet mag. Daardoor bestaan er feitelijk twee curricula: het officiële, waarin AI ongewenst of een uitzondering is, en het echte, waarin studenten zelf uitzoeken hoe ze het inzetten. Dat tweede curriculum heeft geen docent. Het beloont verborgen gebruik en snelle output. Wat er niet in zit: goede context geven, output controleren, fouten herkennen, data beschermen en verantwoordelijkheid nemen voor het resultaat.</p>
+      <p>Onderzoek bevestigt de verschuiving. In de Stack Overflow Developer Survey 2025 gebruikt ongeveer de helft van de professionele developers dagelijks AI-tools. Volgens de PwC Global AI Jobs Barometer 2025 veranderen de gevraagde vaardigheden 66% sneller in beroepen die sterk aan AI zijn blootgesteld. En onderzoek van Stanford (Brynjolfsson, Chandar en Chen, 2025) laat zien dat de werkgelegenheid voor Amerikaanse softwaredevelopers van 22 tot 25 jaar sinds eind 2022 met bijna 20% is gedaald, terwijl die voor ervaren developers stabiel bleef of groeide. Juist de instapfuncties waar mbo-studenten op mikken staan onder druk. Wie instroomt, moet meer kunnen dan wat een agent zelfstandig doet.</p>
+      <p>Tegelijk kiezen minder jongeren voor IT. De instroom in IT-opleidingen aan Nederlandse universiteiten daalde sinds 2022 met ruim twintig procent, en in het hbo ging het bij onder meer informatica van zo'n 7.400 eerstejaars in 2022 naar 5.600 in 2025. Het ROA ziet in Nederland echter nog geen krimp in IT-banen en verwacht zelfs lichte groei. Het vak verdwijnt dus niet, het verandert. Een opleiding die dat zichtbaar maakt, geeft aankomende studenten een geloofwaardig antwoord op hun twijfel.</p>
+
+      <h2>Het beroep verschuift</h2>
+      <p>Het doel van de opleiding is niet dat studenten zo snel mogelijk handmatig code schrijven, maar dat ze verantwoordelijkheid kunnen dragen voor een werkend, betrouwbaar systeem. De workflow gaat van probleem, developer, code naar een cyclus waarin de developer specificeert, een agent instrueert en het resultaat controleert. Het zwaartepunt ligt aan het begin (wat moet er gebouwd worden?) en aan het eind (klopt het echt?). Het stuk in het midden doet de AI steeds vaker. Wat bij verificatie niet klopt, gaat terug naar de specificatie, niet direct terug naar de AI.</p>
+
+      <h2>Hoeveel techniek is genoeg?</h2>
+      <p>Syntax uit het hoofd kennen is niet nodig, en regel voor regel code lezen is geen kernvaardigheid meer. De echte vraag is wat iemand moet weten om de juiste vragen te stellen en de antwoorden op waarde te schatten. Het antwoord is systeembegrip, niet codebegrip: hoe het web werkt, frontend en backend, API's, databases, authenticatie en autorisatie, Git, hosting, opslag, privacy en AVG, en hoe een agent werkt en wat hij kost. Drie voorbeelden:</p>
+      <ul>
+        <li><strong>Tests die niets bewijzen.</strong> Agents schrijven regelmatig tests die groen worden zonder iets aan te tonen. De oplossing is niet zelf de code lezen, maar weten wat een goede test moet bewijzen en de agent daarop aansturen.</li>
+        <li><strong>Security.</strong> Tooling vindt het overgrote deel van de lekken. Maar welke data beschermd moet worden en wie waarbij mag, bepaalt de mens. Wie het verschil tussen authenticatie en autorisatie niet kent, vraagt er ook niet naar.</li>
+        <li><strong>Een agent die vastloopt.</strong> Agents draaien soms in rondjes of poetsen een symptoom weg. Meestal ligt dat aan de vraag, en de juiste vraag stellen vraagt begrip van het systeem.</li>
+      </ul>
+      <p>Een ongemakkelijk gevolg: als de enige vaardigheid van een student "de AI aansturen" is, zonder dat begrip, dan is dat precies wat als eerste verder geautomatiseerd wordt. Wat een junior onderscheidt van een senior met dezelfde agent, is oordeelsvermogen, context en eigenaarschap.</p>
+
+      <h2>Specification engineering in plaats van prompting</h2>
+      <p>Prompt engineering in de smalle zin is waarschijnlijk tijdelijk; agents worden steeds beter in het aanvullen van vage opdrachten. Specification engineering is fundamenteler: requirements, constraints, context, opdelen, acceptatiecriteria en verificatie. Een agent kan helpen ontbrekende requirements te vinden, maar iemand moet beslissen dat een betaling nooit twee keer verwerkt mag worden, of dat bepaalde persoonsgegevens het systeem niet mogen verlaten. Dat is geen promptkunst maar engineering judgement.</p>
+      <p>Requirements uit mensen halen hoort daarbij. Een klant zegt: "Ik wil dat gebruikers hun bestelling kunnen wijzigen." Een junior met een agent bouwt meteen een wijzig-knop. Een goede developer vraagt eerst door: tot wanneer, ook na verzending? Welke velden? Wie mag dit, moet het gelogd worden? Die gesprekken voeren is een vaardigheid die AI niet overneemt, en die bijzonder goed past bij het mbo.</p>
+
+      <h2>Het beginnerspad: tegen cognitieve outsourcing</h2>
+      <p>Hoe krijg je een zestienjarige die nog nooit een stacktrace heeft gezien op dat niveau? Niet met "eerst een jaar zonder AI", maar met AI vanaf dag één en begrip dat continu wordt afgedwongen. Beginners die AI het werk laten doen, begrijpen minder van wat ze bouwen. Beginners die AI gebruiken om vragen te stellen en uitleg te krijgen, leren juist wel. Hetzelfde gereedschap, tegengesteld effect. Vaste werkvormen vanaf het eerste jaar:</p>
+      <ul>
+        <li><strong>Voorspel eerst.</strong> Wat denk je dat deze code doet? Pas daarna draaien.</li>
+        <li><strong>Leg de diff uit.</strong> De agent stelt deze wijziging voor. Waarom, en wat verandert er precies?</li>
+        <li><strong>Beoordeel de test.</strong> Deze test is groen. Bewijst hij wat zijn naam belooft?</li>
+        <li><strong>Eerst zelf denken.</strong> Beschrijf wat je denkt dat er gebeurt voordat je de AI om een fix vraagt.</li>
+        <li><strong>AI als tutor.</strong> Laat de AI uitleggen en vragen stellen in plaats van de oplossing te geven.</li>
+      </ul>
+
+      <h2>Greenfield én brownfield</h2>
+      <p>Bijna alle schoolopdrachten zijn greenfield: bouw iets nieuws vanaf nul. De praktijk is meestal brownfield: een applicatie van jaren oud, met tests die deels rood zijn en een klacht dat facturen soms dubbel worden verstuurd. Juist daar zijn coding agents sterk, in verkennen, hypotheses vormen en kleine, gerichte wijzigingen maken. Voor het mbo is een codebase van een paar duizend regels met historie en wat technische schuld genoeg. Daarbij horen kleine commits, durven terugdraaien, en afwegen wanneer je een agent laat doorwerken en wanneer je het in tien minuten zelf oplost.</p>
+
+      <h2>Verificatie en veilig AI-gebruik</h2>
+      <p>De centrale regel: AI mag veel doen, maar de student blijft verantwoordelijk. "De agent zegt dat het werkt" is geen bewijs. Een opgeloste bug bewijs je met een regressietest die faalt vóór de fix en slaagt erna. Dat tests het gedrag dekken, bewijs je door de code bewust te breken en te kijken of een test rood wordt. Dat een API is afgeschermd, bewijs je door met tests bij de data van een andere gebruiker te proberen te komen.</p>
+      <p>AI verlaagt ook de kosten van aanvallen, dus security hoort in elke opdracht en niet in een losse module aan het eind. Studenten leren data classificeren, weten waar een model draait en welke data een externe partij ontvangt, en geven nooit zonder nadenken credentials, productiedata of persoonsgegevens aan een agent. Lokaal is niet automatisch veilig: plugins, telemetrie, MCP-tools en netwerktoegang horen bij het risicoplaatje. En de opleiding legt zich niet vast op één merk: de blijvende kennis is hoe een agent werkt.</p>
+
+      <h2>Toetsing: Build, Break, Defend</h2>
+      <p>De toetsvraag verandert van "heeft de student elke regel zelf geschreven?" naar "kan de student aantoonbaar verantwoordelijkheid dragen voor wat er gebouwd is?". AI is tijdens de toets toegestaan voor zover dat past bij de beroepspraktijk.</p>
+      <ul>
+        <li><strong>Build.</strong> Een realistisch probleem oplossen, greenfield of in een bestaande codebase. Beoordeeld op werkend resultaat, requirements, tests, security en gemaakte keuzes.</li>
+        <li><strong>Break.</strong> Een bestaande applicatie met geplante fouten en kwetsbaarheden. Hoeveel gevonden, goed geïnterpreteerd en opgelost, zonder nieuwe fouten?</li>
+        <li><strong>Defend.</strong> Mondelinge verdediging van het eigen systeem, inclusief omgaan met een gewijzigde eis of een geïntroduceerde fout.</li>
+      </ul>
+      <p>De Defend-ronde is de belangrijkste waarborg tegen cognitieve outsourcing. Wie niet kan uitleggen wat er gebouwd is, heeft het niet gebouwd, met of zonder AI.</p>
+
+      <h2>Een pilot van acht weken</h2>
+      <p>Het voorstel is geen curriculumwijziging, maar één gecontroleerd experiment met één groep. Bestaande leerdoelen blijven intact. Week 1 is een nulmeting met een Break-opdracht, daarna volgen vier labs (agents en specificeren, agentic development in een bestaande codebase, trust but verify en security, veilig AI-gebruik), een real-world challenge voor een echte opdrachtgever uit de regio, en in week 8 een eindmeting met Defend.</p>
+      <p>Een voor- en nameting alleen meet ook dat studenten acht weken verder zijn. Daarom:</p>
+      <ul>
+        <li>een parallelle klas als controlegroep, met dezelfde twee Break-opdrachten;</li>
+        <li>gekruiste opdrachten, zodat de helft van elke groep met app A begint en de andere helft met app B;</li>
+        <li>AI toegestaan bij beide metingen, anders meet je alleen dat studenten AI hebben leren gebruiken;</li>
+        <li>vaste geplante problemen per app, bijvoorbeeld twaalf: functionele bugs, securityproblemen, slechte tests, UX-, privacy- en performanceproblemen;</li>
+        <li>per probleem vijf stappen scoren (gevonden, goed geïnterpreteerd, goed opgelost, geen nieuwe fout, kunnen uitleggen), onafhankelijk beoordeeld door een docent en een praktijkbegeleider.</li>
+      </ul>
+      <p>Docenten doen actief mee en zijn mede-eigenaar, zodat ze de werkwijze daarna zelf kunnen voortzetten. De externe begeleiding is bewust tijdelijk. De voorbereiding is zelf een goed voorbeeld van de werkwijze: de Break-applicaties en de brownfield-codebase kunnen grotendeels met coding agents worden gemaakt, onder menselijke regie.</p>
+
+      <h2>Voorbeeldopdrachten</h2>
+      <ul>
+        <li><strong>Hack je buurman.</strong> Bouw in een uur met AI een kleine app met accounts. Daarna krijgt de buurman een uur om binnen te komen, ook met AI. Verwacht niet vooral SQL-injectie: het gaat vaker mis bij ontbrekende autorisatie, sleutels in de code of een onbeschermde beheerpagina.</li>
+        <li><strong>De lastige opdrachtgever.</strong> Twintig minuten doorvragen op een vage vraag, requirements vastleggen, pas dan bouwen.</li>
+        <li><strong>De dubbele factuur.</strong> Een brownfield-bug, die pas telt als opgelost met een regressietest.</li>
+        <li><strong>Test de test.</strong> Breek de code bewust en kijk welke groene tests nooit rood worden.</li>
+        <li><strong>Productie gaat stuk.</strong> De docent gooit de productiedatabase weg. Een backup die je nooit hebt teruggezet, is geen backup.</li>
+        <li><strong>De logwachter.</strong> Een agent die logs bewaakt en IP-adressen blokkeert, terwijl een andere groep hem via tekst in de logs probeert te misleiden. Een agent die logs leest én mag ingrijpen, is zelf een aanvalsroute.</li>
+      </ul>
+
+      <h2>Open vragen en risico's</h2>
+      <p>Docentcapaciteit is de grootste: agents ontwikkelen zich zo snel dat bijblijven voor iedereen lastig is, dus train-the-trainer is een voorwaarde en geen bijzaak. Daarnaast moeten examenreglement en fraudebeleid vooraf duidelijk zijn, moet iemand de tooling betalen binnen de privacyeisen van de school, en levert één klas indicaties, geen hard bewijs. Tools veranderen per kwartaal, dus de pilot is gebouwd op principes en werkvormen, niet op één product.</p>
+
+      <h2>Waarom dit verder reikt dan het onderwijs</h2>
+      <p>Wie "studenten" vervangt door "medewerkers", ziet dezelfde vraagstukken in elke organisatie die coding agents invoert: verborgen gebruik dat niemand begeleidt, specificeren en verifiëren als het nieuwe zwaartepunt, security en datagebruik in elke stap, en klein beginnen met een eerlijke meting voordat je opschaalt.</p>
+
+      <h2>Bronnen</h2>
+      <ul>
+        <li>Stack Overflow Developer Survey 2025: AI.</li>
+        <li>PwC, 2025 Global AI Jobs Barometer.</li>
+        <li>Brynjolfsson, Chandar en Chen (2025), <em>Canaries in the Coal Mine?</em>, Stanford Digital Economy Lab.</li>
+        <li>DUB (1 september 2026), Minder IT-studenten door opkomst AI: 'We hebben ze juist nodig'.</li>
+        <li>VRT NWS (21 september 2026), Opnieuw minder eerstejaars aan opleiding Informatica UAntwerpen.</li>
+      </ul>
+
+      <p class="muted"><a href="/writing/">&larr; Alle artikelen</a></p>
+    </article>
+    <aside class="zij" aria-label="Over de auteur"><div class="card">
+      <img class="avatar" src="/images/jaap-harmsma.webp" alt="Jaap Harmsma" width="88" height="88">
+      <h3>Jaap Harmsma</h3>
+      <p>Technologieondernemer en architect van agentic AI. Ruim dertig jaar in de IT. CEO en medeoprichter van Climate Cooperative. <a href="/about/">Meer over mij</a> (Engels)</p>
+      <ul>
+        <li><a href="https://github.com/jgharmsma">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/jaapharmsma/">LinkedIn</a></li>
+        <li><a href="https://x.com/Jaap_NL_">X</a></li>
+      </ul>
+    </div></aside>
+  </div>
+</main>
+<footer class="voet"><div class="pagina">
+  <span>&copy; 2026 Jaap Harmsma</span>
+  <span>CEO and co-founder of <a href="https://www.climate-cooperative.com">Climate Cooperative</a> &middot; <a href="https://github.com/jgharmsma">GitHub</a> &middot; <a href="https://www.linkedin.com/in/jaapharmsma/">LinkedIn</a> &middot; <a href="https://x.com/Jaap_NL_">X</a></span>
+</div></footer>
+<script src="/theme.js" defer></script>
+</body>
+</html>

@@ -47,4 +47,18 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://jaapharmsma.nl/writing/agent-rights-model/nl/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jaapharmsma.nl/writing/agent-rights-model/"/>
   </url>
+  <url>
+    <loc>https://jaapharmsma.nl/writing/training-developers-with-ai/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jaapharmsma.nl/writing/training-developers-with-ai/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://jaapharmsma.nl/writing/training-developers-with-ai/nl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jaapharmsma.nl/writing/training-developers-with-ai/"/>
+  </url>
+  <url>
+    <loc>https://jaapharmsma.nl/writing/training-developers-with-ai/nl/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jaapharmsma.nl/writing/training-developers-with-ai/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://jaapharmsma.nl/writing/training-developers-with-ai/nl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jaapharmsma.nl/writing/training-developers-with-ai/"/>
+  </url>
 </urlset>
