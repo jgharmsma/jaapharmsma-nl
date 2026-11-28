@@ -66,10 +66,13 @@
 
       <h2>How I think about AI in organisations</h2>
       <ul>
+        <li><strong>Your people already use AI.</strong> Where it is not allowed, it happens anyway, unguided and out of sight. That hidden practice rewards fast output, not careful context, checking results or protecting data. Better to expect AI openly and set the bar higher.</li>
         <li><strong>Problem first, agents second.</strong> Start from a concrete use case and a measurable result. Deploying agents because it is possible creates cost and risk without value.</li>
         <li><strong>Privacy by design.</strong> Decide per process which data may go to which model. Sensitive data stays with self-hosted or European models, or does not go to a model at all.</li>
         <li><strong>Budget by value, not per head.</strong> A flat AI allowance, such as the same monthly token budget for every employee, misses the point. Look at the person, their tasks and responsibilities, and what they can save or create with AI, and set the budget to match. For one role that is almost nothing, for another it is many times more.</li>
-        <li><strong>AI changes how work is organised.</strong> It is not a set of new tools. More and more execution moves to AI, while people stay responsible for goals, boundaries, control and decisions.</li>
+        <li><strong>Start small, measure honestly, scale after proof.</strong> One pilot, a control group and success criteria fixed in advance. Bring the people who will keep it running in as co-owners from the start, so it does not depend on outside help.</li>
+        <li><strong>AI changes how work is organised.</strong> It is not a set of new tools. The weight of the work moves to the beginning and the end: specifying what should be built, and verifying that it really works. AI increasingly does the middle, while people stay responsible for goals, boundaries, control and decisions.</li>
+        <li><strong>AI output is never proof by itself.</strong> "The agent says it works" is not evidence. A fixed bug needs a test that fails before the fix and passes after it.</li>
         <li><strong>Agents are workers, not chatbots.</strong> Each gets a clear assignment, the rights its job needs, and a defined area of responsibility. The system around them watches quality and escalation.</li>
         <li><strong>Specialists beat generalists.</strong> Separate roles for building, testing, security and research, each with only the knowledge its job needs.</li>
         <li><strong>Independent checks, measured.</strong> The reviewer runs on a different model than the maker. Where it matters, I measure bias and error instead of assuming them away.</li>
@@ -81,7 +84,15 @@
       <p>I am not against American technology, but I think organisations should make deliberate choices about dependency, privacy, continuity and control. I work on model-independent architectures: open-weight and European models such as Mistral, on-premises and European cloud infrastructure, hybrid setups, and keeping access control, logging and governance in your own hands. My own system already routes every role across several providers, so no single vendor is a point of failure.</p>
 
       <h2>AI and education</h2>
-      <p>I wrote <em>Opleiden voor softwareontwikkeling m&eacute;t AI</em> (Training for software development with AI), a paper for Dutch vocational education at MBO level 4. It argues that with coding agents, education should shift weight from typing code to understanding systems, architecture, specifying work, judging AI output, security and privacy, testing, and taking responsibility for the result. It includes a concrete pilot proposal.</p>
+      <p>In October 2026 I wrote <em>Opleiden voor softwareontwikkeling m&eacute;t AI</em> (Training for software development with AI), a vision and pilot proposal for Dutch vocational software education at MBO level 4. Its starting point: the answer is not to ban AI, but to expect it and raise the bar.</p>
+      <ul>
+        <li><strong>System understanding over code understanding.</strong> Students do not need to memorise syntax. They need to know how APIs, databases, authentication, hosting and data storage fit together, so they ask the right questions and recognise where AI goes wrong.</li>
+        <li><strong>Specification engineering instead of prompting.</strong> Requirements, constraints, context, breaking work down, acceptance criteria and verification. "A payment may never be processed twice" is engineering judgement, not a clever prompt.</li>
+        <li><strong>Against cognitive outsourcing.</strong> The same tool helps beginners learn when it explains, and stops them learning when it does the thinking. Fixed exercises such as "predict first", "explain the diff" and "judge the test" enforce understanding from day one.</li>
+        <li><strong>Build, Break, Defend.</strong> Assessment where AI is allowed: build a realistic system, find and fix planted bugs and vulnerabilities in someone else's, and defend your own choices orally. Whoever cannot explain what was built did not build it, with or without AI.</li>
+        <li><strong>An eight-week pilot with a control group,</strong> crossed assignments and a fixed set of planted problems, so the result measures learning rather than familiarity with the test.</li>
+      </ul>
+      <p>The same principles apply to any organisation adopting coding agents: judgement, context and ownership are what separate a junior from a senior using the same agent.</p>
 
       <h2>Being precise about scope</h2>
       <p>My agent platform is a seriously developed system in daily use, run by one owner. It is not an externally certified enterprise product, and the same setup would need redesign before it served thousands of employees. My work is applying and orchestrating AI models, not training foundation models. I would rather say this here than have you find out later.</p>
