@@ -155,6 +155,24 @@ img { max-width: 100%; height: auto; }
 .taalkeuze a[aria-current="page"] { color: var(--btn-fg); background: var(--btn-bg); }
 .taalkeuze a[aria-current="page"]:hover { color: var(--btn-fg); background: var(--btn-bg); opacity: .92; }
 
+.prose ol { max-width: 48rem; padding-left: 1.4rem; }
+.prose h3 { font-size: 1.1rem; margin: 1.5rem 0 .5rem; }
+
+/* Cijferstrook */
+.cijfers { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+.cijfers li { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: .75rem; padding: 1rem 1.25rem; }
+.cijfers strong { display: block; font-size: 1.7rem; letter-spacing: -0.02em; line-height: 1.15; color: var(--foreground); }
+.cijfers span { color: var(--muted); font-size: .9rem; }
+.bron { color: var(--subtle); font-size: .85rem; margin-top: .75rem; }
+
+/* Loopbaan */
+.tijdlijn { list-style: none; margin: 0 0 1rem; padding: 0; max-width: 48rem; border-left: 2px solid var(--card-border); }
+.tijdlijn li { position: relative; padding: 0 0 1.25rem 1.25rem; margin: 0; }
+.tijdlijn li::before { content: ""; position: absolute; left: -7px; top: .45rem; width: 12px; height: 12px; border-radius: 50%; background: var(--btn-bg); }
+.tijdlijn .periode { display: block; color: var(--subtle); font-size: .85rem; font-weight: 600; }
+.tijdlijn h3 { font-size: 1.1rem; margin: .1rem 0 .35rem; }
+.tijdlijn p { margin: 0; color: var(--muted); }
+
 /* Afbeelding met bijschrift */
 figure.kader { margin: 0 0 2rem; }
 figure.kader img { width: 100%; height: auto; border: 1px solid var(--card-border); border-radius: .75rem; display: block; }

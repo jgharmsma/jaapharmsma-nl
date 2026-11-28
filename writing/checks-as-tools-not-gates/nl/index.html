@@ -59,26 +59,26 @@
     <article class="prose">
       <p>In november keurde mijn contentpipeline vier goede posts achter elkaar af. De agent had zijn werk elke keer gedaan. Een check die draaide nadat de agent klaar was oordeelde anders, en elke afkeuring leverde een mislukte taak en een alert op waar ik naar moest kijken.</p>
 
-      <p>Geen van de afkeuringen zei iets over de kwaliteit van de posts. De oorzaken waren een te strikte herhalingsregel, een metadatakey die de check niet kende, en een blok notities in de output. Alle drie dingen die de agent in seconden had kunnen fixen, als hij ervan had geweten voordat hij stopte.</p>
+      <p>Geen van de afkeuringen zei iets over de kwaliteit van de posts. De oorzaken waren een te strikte herhalingsregel, een metadataveld dat de check niet kende, en een blok notities in de output. Alle drie dingen die de agent in seconden had kunnen herstellen, als hij ervan had geweten voordat hij stopte.</p>
 
       <h2>Het probleem van een check na de maker</h2>
-      <p>Een check die draait nadat de maker klaar is heeft twee zwakke plekken. Hij kan niet in context worden gecorrigeerd, omdat de agent die de taak begreep al klaar is. En hij maakt van elke kleine mismatch een failure, zodat de pipeline zijn energie steekt in mislukte taken en alerts in plaats van in het werk.</p>
+      <p>Een check die draait nadat de maker klaar is heeft twee zwakke plekken. Hij kan niet in context worden gecorrigeerd, omdat de agent die de taak begreep al klaar is. En hij maakt van elke kleine afwijking een mislukking, zodat de pipeline zijn energie steekt in mislukte taken en alerts in plaats van in het werk.</p>
 
       <h2>Wat ik veranderde</h2>
-      <p>Ik geef de agent de check nu als een commando om te draaien voordat hij afrondt. De agent draait hem, leest de bevindingen en fixt ze in dezelfde sessie, met alle context die hij nodig heeft. De check is een tool in handen van de maker.</p>
+      <p>Ik geef de agent de check nu als een commando om te draaien voordat hij afrondt. De agent draait hem, leest de bevindingen en lost ze op in dezelfde sessie, met alle context die hij nodig heeft. De check is een tool in handen van de maker.</p>
 
       <p>De poort in de pipeline blijft als zeldzaam vangnet, en blokkeert alleen twee soorten dingen:</p>
       <ul>
-        <li>wat het downstream-systeem sowieso zou afwijzen, zoals een verkeerd formaat;</li>
+        <li>wat het volgende systeem in de keten sowieso zou afwijzen, zoals een verkeerd formaat;</li>
         <li>wat onomkeerbaar of onveilig is, zoals publiceren of een geheim blootleggen.</li>
       </ul>
       <p>Alles stilistisch is een waarschuwing. Een stijlbevinding is nooit een reden om een taak te laten falen.</p>
 
       <h2>Als een check een false positive geeft</h2>
-      <p>De verleiding is om de drempel te versoepelen. Ik behandel een false positive nu als een ontwerpprobleem in de check. Als een herhalingsregel goede posts afkeurt, is de regel fout, en een ruimere drempel verbergt dat alleen. Fix de check, en houd de drempel eerlijk.</p>
+      <p>De verleiding is om de drempel te versoepelen. Ik behandel een false positive nu als een ontwerpprobleem in de check. Als een herhalingsregel goede posts afkeurt, is de regel fout, en een ruimere drempel verbergt dat alleen. Repareer de check, en houd de drempel eerlijk.</p>
 
       <h2>Waarom dit meer telt bij agents</h2>
-      <p>Een mens die hoort dat een rapport een check niet haalde, gaat terug en fixt het. Een pipeline die een taak afkeurt start vaak een nieuwe run, die tijd en tokens kost en dezelfde failure opnieuw kan opleveren. Agents zijn goed in het fixen van een concrete bevinding binnen hun eigen sessie. Ze zijn slecht in herstellen van een ondoorzichtige afkeuring achteraf. Een ontwerp dat bij dat verschil past krijgt meer goed werk erdoor.</p>
+      <p>Een mens die hoort dat een rapport een check niet haalde, gaat terug en verbetert het. Een pipeline die een taak afkeurt start vaak een nieuwe run, die tijd en tokens kost en dezelfde fout opnieuw kan opleveren. Agents zijn goed in het oplossen van een concrete bevinding binnen hun eigen sessie. Ze zijn slecht in herstellen van een ondoorzichtige afkeuring achteraf. Een ontwerp dat bij dat verschil past krijgt meer goed werk erdoor.</p>
 
       <h2>Grenzen</h2>
       <p>Dit komt uit één pipeline, en ik claim niet dat het voor elke setup geldt. Er zijn ook gevallen waarin een onafhankelijke check juist het punt is, bijvoorbeeld als de persoon of agent die het werk maakte niet degene mag zijn die het goedkeurt. Mijn regel is smaller: voor kwaliteit en stijl zet je de check in handen van de maker, en houd je harde blokkades voor het onomkeerbare en het onveilige.</p>
@@ -88,7 +88,7 @@
     <aside class="zij" aria-label="Over de auteur"><div class="card">
       <img class="avatar" src="/images/jaap-harmsma.webp" alt="Jaap Harmsma" width="88" height="88">
       <h3>Jaap Harmsma</h3>
-      <p>Bouwt teams van AI-agents die echt werk afkrijgen. Co-founder van Climate Cooperative.</p>
+      <p>Technologieondernemer en architect van agentic AI. Ruim dertig jaar in de IT. CEO en medeoprichter van Climate Cooperative. <a href="/about/">Meer over mij</a> (Engels)</p>
       <ul>
         <li><a href="https://github.com/jgharmsma">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/jaapharmsma/">LinkedIn</a></li>
@@ -99,7 +99,7 @@
 </main>
 <footer class="voet"><div class="pagina">
   <span>&copy; 2026 Jaap Harmsma</span>
-  <span>Co-founder of <a href="https://www.climate-cooperative.com">Climate Cooperative</a> &middot; <a href="https://github.com/jgharmsma">GitHub</a> &middot; <a href="https://www.linkedin.com/in/jaapharmsma/">LinkedIn</a> &middot; <a href="https://x.com/Jaap_NL_">X</a></span>
+  <span>CEO and co-founder of <a href="https://www.climate-cooperative.com">Climate Cooperative</a> &middot; <a href="https://github.com/jgharmsma">GitHub</a> &middot; <a href="https://www.linkedin.com/in/jaapharmsma/">LinkedIn</a> &middot; <a href="https://x.com/Jaap_NL_">X</a></span>
 </div></footer>
 <script src="/theme.js" defer></script>
 </body>

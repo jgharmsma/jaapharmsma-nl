@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects | Jaap Harmsma</title>
-<meta name="description" content="Projects by Jaap Harmsma: PolitiekCorrect, a system of AI agents that runs the numbers on Dutch policy, Quest Cat, and a self-hosted multi-agent homelab.">
+<meta name="description" content="Projects by Jaap Harmsma: a self-built organisation of AI agents with orchestration, independent review, failover and governance; PolitiekCorrect, open-source AI policy research; Climate Cooperative; Quest Cat.">
 <link rel="canonical" href="https://jaapharmsma.nl/projects/">
 <script>try{var t=localStorage.getItem("thema");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="/style.css">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Projects | Jaap Harmsma">
-<meta property="og:description" content="Projects by Jaap Harmsma: PolitiekCorrect, a system of AI agents that runs the numbers on Dutch policy, Quest Cat, and a self-hosted multi-agent homelab.">
+<meta property="og:description" content="A self-built organisation of AI agents, open-source AI policy research, and the companies I lead.">
 <meta property="og:url" content="https://jaapharmsma.nl/projects/">
-<meta property="og:image" content="https://jaapharmsma.nl/images/jaap-harmsma.webp">
+<meta property="og:image" content="https://jaapharmsma.nl/images/agent-team-dashboard.webp">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://jaapharmsma.nl/images/jaap-harmsma.webp">
 </head>
@@ -30,53 +30,117 @@
 <main id="main">
   <div class="pagina paginakop">
     <h1>Projects</h1>
-    <p class="lead">What I have built, and what runs on my own hardware.</p>
+    <p class="lead">What I have built and what I run. The agent organisation below is the system I use every day. It is described in some detail on purpose: claims about AI are cheap, architecture and numbers are not.</p>
   </div>
 
-  <div class="pagina" style="padding-bottom:3rem">
-    <ul class="grid grid-2" style="margin-bottom:2rem">
+  <section class="sectie band" id="agent-organisation"><div class="pagina">
+    <p class="eyebrow">Self-built, in daily use since 2026</p>
+    <h2>An organisation of AI agents</h2>
+    <div class="prose">
+      <p>I give a goal. An orchestrator turns it into work, a runner I wrote myself executes that work with specialist agents, independent reviewers check it, and the result is deployed or reported back to me in plain language. I decide what the organisation should achieve. The agents decide how, and are responsible for tests, security, architecture and maintainability. Technical choices need no approval from me. Irreversible ones do.</p>
+    </div>
+
+    <ul class="cijfers" style="margin:1.5rem 0 .25rem">
+      <li><strong>971</strong><span>tasks since the current runner went live on 24 October 2026</span></li>
+      <li><strong>92%</strong><span>completed successfully; 4% failed, 4% cancelled</span></li>
+      <li><strong>1,121</strong><span>agent sessions, spread across four model providers</span></li>
+      <li><strong>481</strong><span>research tasks, next to 242 build and fix tasks, 48 reviews and 200 creative and content tasks</span></li>
+    </ul>
+    <p class="bron">Measured from the runner's task database on 28 November 2026.</p>
+
+    <figure class="kader" style="margin-top:1.5rem">
+      <img src="/images/agent-team-dashboard.webp" width="1460" height="474" loading="lazy"
+           alt="Dashboard of my agent organisation: the orchestrator Max, a live view of running tasks, and thirteen specialist agents, each with its model and success rate.">
+      <figcaption>Mission Control: orchestrator, live tasks and specialists with their model and success rate. The interface is in Dutch.</figcaption>
+    </figure>
+
+    <div class="prose">
+      <h3>The layers</h3>
+      <ul>
+        <li><strong>Entry and orchestration.</strong> OpenClaw, an open-source agent platform, is the gateway. My orchestrator agent, Max, is reachable by chat, voice and a web console. Max plans, delegates and reports, but has no shell of its own: fixed, audited operations only.</li>
+        <li><strong>Specialist Runner.</strong> A service I built in Node.js with SQLite. It runs workflow templates (quick fix, bugfix, feature, project, research, creative), starts each step as a separate agent session in its own git worktree, and enforces the rules below in code.</li>
+        <li><strong>Thirteen specialist roles.</strong> Development and operations, documentation and content, research and business development, architecture, QA, security, UX and creative, a librarian that keeps the documentation true to the live systems, and five domain experts for methodology, macroeconomics and policy, statistics and causal inference, constitutional and European law, and public administration.</li>
+        <li><strong>Shared knowledge.</strong> A versioned knowledge base about the infrastructure and the companies, with a searchable index. Agents read only what the task needs. When documentation and the live system disagree, the live system wins and the documentation is corrected.</li>
+        <li><strong>Mission Control.</strong> A Next.js control and observability platform with more than sixty pages: live tasks and transcripts, run history, usage and cost per agent and per model, success rates, health checks and quality measurements.</li>
+        <li><strong>Infrastructure.</strong> Self-hosted on a small cluster of ARM servers at home, with reverse proxy, DNS, private networking, monitoring, and nightly encrypted backups with a weekly second copy.</li>
+      </ul>
+
+      <h3>From task to production</h3>
+      <ol>
+        <li>A developer agent works on its own branch and must deliver tests that actually ran. Invented evidence counts as failure.</li>
+        <li>For features, a QA agent on a <em>different model</em> than the developer reviews the exact commit. Security-relevant changes also go to a security reviewer. Findings go back to the developer, at most two rounds.</li>
+        <li>Deployment is allowed only through server-side gates: task succeeded, branch unchanged since review, QA passed, repository on an allowlist.</li>
+        <li>The runner merges and runs the fixed deploy command. If the deploy fails, it reverts the merge, redeploys and raises an alert.</li>
+      </ol>
+
+      <h3>Reliability, enforced in code</h3>
+      <ul>
+        <li>Every role has up to four routes at different providers (Anthropic, OpenAI, Cursor and OpenRouter), all at the same capability tier, so a fallback is as capable as the primary. A provider that hits a limit or login error is parked and the next one takes over with a handover prompt.</li>
+        <li>Idle and wall-clock timeouts per role, one automatic resume of the same session, and concurrency limits per provider.</li>
+        <li>After a restart, lost runs are detected and continued. In the acceptance tests I killed an agent process mid-run and restarted the runner mid-task: both resumed without help.</li>
+        <li>Budget guards per order, and a technical status that is kept separate from the content verdict, so "the process ended" never counts as "the work is good".</li>
+      </ul>
+
+      <h3>Security and governance</h3>
+      <ul>
+        <li>Agents run under their own operating-system identity, separate from my administrator account. Child processes get an allowlisted environment without secrets.</li>
+        <li>Most specialists run in a confined file system: the whole disk read-only, only the task's working directory writable, credentials and environment files hidden, and their own process namespace. Without that confinement the run does not start.</li>
+        <li>Hard limits for every agent: no deleting persistent data or backups, no reboots, no changes to firewall, remote access, accounts or permissions, no spending outside existing subscriptions. Five kinds of action always need my explicit approval in the current conversation (<a href="/writing/agent-rights-model/">the rights model</a>).</li>
+        <li>Policy files are write-protected at file-system level. Content an agent reads, such as a web page or another agent's output, is data and never grants rights.</li>
+        <li>Every order has an audit trail. New commits get an automated security review every day and an automated test, lint and type check every evening.</li>
+      </ul>
+
+      <h3>Measuring and improving</h3>
+      <p>A weekly matrix compares every role across every provider: success rate, whether optional skills were actually used, and differences of thirty percentage points or more. A weekly retrospective by the orchestrator scans failed tasks and workarounds and turns them into updated instructions. Several of my <a href="/writing/">articles</a> come out of exactly these measurements.</p>
+
+      <h3>Limits</h3>
+      <p>This system is built for one owner. It has not been audited or certified externally. Some agents still share a runtime identity, so part of the isolation is file-system based rather than complete. I keep these limits in the documentation next to the measures that are in place, and I would design a multi-user enterprise version differently: roles, a proper approval flow and central identity instead of a chat message from me.</p>
+    </div>
+  </div></section>
+
+  <section class="sectie"><div class="pagina">
+    <ul class="grid grid-2">
       <li class="card">
-        <p class="eyebrow">AI research system</p>
+        <p class="eyebrow">AI research system, open source</p>
         <h3><a href="https://politiekcorrect.com">PolitiekCorrect</a></h3>
-        <p>A Dutch website that runs the numbers on government policy, theme by theme: how much better could policy be, and who gains or loses. A self-built system of AI agents collects sources, calculates and produces the publishable output.</p>
+        <p>A Dutch website that runs the numbers on government policy, theme by theme: how much better could policy be, and who gains or loses. The AI analyses, the reader decides. I set the method and start the runs. I do not pick numbers, measures or outcomes.</p>
         <ul>
-          <li>The AI analyses, the reader decides. I set the method and the orchestration, I do not pick the numbers or outcomes.</li>
-          <li>Open sources and stated uncertainty.</li>
-          <li>A private project, self-funded, without sponsors or advertising.</li>
+          <li>Pipeline: measurable goals per theme, an inventory of measures with origin and cost, blind scoring in a separate repository, a deterministic calculation model, and review by an agent from a different model family.</li>
+          <li>Three independent scoring runs plus a mirror run with reversed political framing, so bias becomes measurable. <a href="/writing/blind-scoring-ai-policy-research/">How that works</a>.</li>
+          <li>Every claim on the site has a source with a literal quote. Housing and livelihood security are published; healthcare is in research.</li>
+          <li>Code under MIT, research data under CC BY 4.0. Private and self-funded, without sponsors or advertising.</li>
         </ul>
         <p class="meer"><a href="https://politiekcorrect.com">Visit politiekcorrect.com</a> (in Dutch) &middot; <a href="https://github.com/jgharmsma/politiek-correct">Source on GitHub</a></p>
       </li>
       <li class="card">
+        <p class="eyebrow">CEO and co-founder</p>
+        <h3><a href="https://www.climate-cooperative.com">Climate Cooperative</a></h3>
+        <p>Technology for nature restoration, monitoring and climate solutions. We combine software, data processing and verifiable certification, with transparency and traceability built in.</p>
+        <ul>
+          <li>Responsible for strategy, organisation, finance, governance and compliance.</li>
+          <li>Closely involved in the architecture and the technology itself.</li>
+        </ul>
+        <p class="meer"><a href="https://www.climate-cooperative.com">Visit climate-cooperative.com</a></p>
+      </li>
+      <li class="card">
         <p class="eyebrow">Learning platform</p>
         <h3><a href="https://quest-cat.com">Quest Cat</a></h3>
-        <p>A gamified learning platform where people learn Linux, programming, cybersecurity and AI by completing quests in a safe terminal, with an AI mentor that reacts to what you do. It started as a home project on a Raspberry Pi for two curious kids.</p>
+        <p>A gamified platform where people learn Linux, programming, cybersecurity and AI by completing quests in a safe terminal, with an AI mentor that reacts to what you do. It started as a home project on a Raspberry Pi for two curious kids.</p>
         <ul>
           <li>My first project built partly with AI, and still running in production.</li>
-          <li>Self-hosted on my own hardware, with its own API for highscores.</li>
+          <li>Self-hosted, with its own API for highscores.</li>
         </ul>
         <p class="meer"><a href="https://quest-cat.com">Visit quest-cat.com</a></p>
       </li>
     </ul>
-
-    <h2 style="font-size:1.6rem;margin-bottom:.75rem">A multi-agent team on my own hardware</h2>
-    <div class="prose" style="margin-bottom:1.25rem">
-      <p>The system I use daily: an orchestrator and a runner for specialist agents (engineering, QA, security, research, content), a searchable knowledge layer, a dashboard to see what is going on, and a homelab with monitoring and backups underneath.</p>
+    <div class="prose" style="margin-top:2rem">
+      <p>I plan to publish cleaned-up parts of the agent organisation as open source and to keep writing about the design choices. Follow along on <a href="https://github.com/jgharmsma">GitHub</a>, or <a href="https://www.linkedin.com/in/jaapharmsma/">contact me on LinkedIn</a> if you want to see it working.</p>
     </div>
-    <figure class="kader">
-      <img src="/images/agent-team-dashboard.webp" width="1460" height="474" loading="lazy"
-           alt="Dashboard of my agent team: the orchestrator Max, a live view of running tasks, and thirteen specialist agents for research, engineering, QA, security and other roles, each with its model and success rate.">
-      <figcaption>The team dashboard: orchestrator, live tasks and specialists. The interface is in Dutch.</figcaption>
-    </figure>
-    <div class="prose">
-      <p>I plan to publish cleaned-up parts of it as open source and to write about the design choices. Follow along on <a href="https://github.com/jgharmsma">GitHub</a>.</p>
-      <h2>Climate Cooperative</h2>
-      <p>I am a co-founder of <a href="https://www.climate-cooperative.com">Climate Cooperative</a>.</p>
-    </div>
-  </div>
+  </div></section>
 </main>
 <footer class="voet"><div class="pagina">
   <span>&copy; 2026 Jaap Harmsma</span>
-  <span>Co-founder of <a href="https://www.climate-cooperative.com">Climate Cooperative</a> &middot; <a href="https://github.com/jgharmsma">GitHub</a> &middot; <a href="https://www.linkedin.com/in/jaapharmsma/">LinkedIn</a> &middot; <a href="https://x.com/Jaap_NL_">X</a></span>
+  <span>CEO and co-founder of <a href="https://www.climate-cooperative.com">Climate Cooperative</a> &middot; <a href="https://github.com/jgharmsma">GitHub</a> &middot; <a href="https://www.linkedin.com/in/jaapharmsma/">LinkedIn</a> &middot; <a href="https://x.com/Jaap_NL_">X</a></span>
 </div></footer>
 <script src="/theme.js" defer></script>
 </body>
