@@ -2,7 +2,7 @@
 
 The source of [jaapharmsma.nl](https://jaapharmsma.nl), the personal site of Jaap Harmsma: notes on building and running teams of AI agents.
 
-Plain static HTML and one stylesheet. No build step, no framework, no tracking scripts.
+Plain static HTML and one stylesheet. No build step and no framework. The only script besides the theme toggle is a cookieless, self-hosted Umami tracker for anonymous statistics.
 
 ## Structure
 
