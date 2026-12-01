@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://jaapharmsma.nl/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://jaapharmsma.nl/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://jaapharmsma.nl/about/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jaapharmsma.nl/projects/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jaapharmsma.nl/writing/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://jaapharmsma.nl/projects/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://jaapharmsma.nl/writing/</loc><lastmod>2026-12-01</lastmod></url>
   <url>
     <loc>https://jaapharmsma.nl/writing/checks-as-tools-not-gates/</loc>
     <lastmod>2026-11-28</lastmod>
@@ -60,5 +60,19 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://jaapharmsma.nl/writing/training-developers-with-ai/"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://jaapharmsma.nl/writing/training-developers-with-ai/nl/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jaapharmsma.nl/writing/training-developers-with-ai/"/>
+  </url>
+  <url>
+    <loc>https://jaapharmsma.nl/writing/one-agent-per-task/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jaapharmsma.nl/writing/one-agent-per-task/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://jaapharmsma.nl/writing/one-agent-per-task/nl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jaapharmsma.nl/writing/one-agent-per-task/"/>
+  </url>
+  <url>
+    <loc>https://jaapharmsma.nl/writing/one-agent-per-task/nl/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jaapharmsma.nl/writing/one-agent-per-task/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://jaapharmsma.nl/writing/one-agent-per-task/nl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jaapharmsma.nl/writing/one-agent-per-task/"/>
   </url>
 </urlset>

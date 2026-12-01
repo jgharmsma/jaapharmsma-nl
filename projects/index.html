@@ -37,29 +37,29 @@
     <p class="eyebrow">Self-built, in daily use since 2025</p>
     <h2>An organisation of AI agents</h2>
     <div class="prose">
-      <p>I give a goal. An orchestrator turns it into work, a runner I wrote myself executes that work with specialist agents, independent reviewers check it, and the result is deployed or reported back to me in plain language. I decide what the organisation should achieve. The agents decide how, and are responsible for tests, security, architecture and maintainability. Technical choices need no approval from me. Irreversible ones do.</p>
+      <p>I give a goal, directly to a specialist or through my assistant Max. A runner I wrote myself executes the work with one specialist agent per task, independent reviewers check it when it matters, and the result is deployed or reported back to me in plain language. I decide what the organisation should achieve. The agents decide how, and are responsible for tests, security, architecture and maintainability. Technical choices need no approval from me. Irreversible ones do.</p>
     </div>
 
     <h3 style="margin:1.75rem 0 .75rem;font-size:1.1rem">The last 30 days</h3>
     <ul class="cijfers">
-      <li><strong>860</strong><span>tasks handled by the agents</span></li>
-      <li><strong>94%</strong><span>completed successfully; 3% failed, 3% cancelled</span></li>
-      <li><strong>969</strong><span>agent sessions, spread across four model providers</span></li>
-      <li><strong>450</strong><span>research tasks, next to 182 build and fix tasks, 38 reviews and 190 creative and content tasks</span></li>
+      <li><strong>939</strong><span>tasks handled by the agents</span></li>
+      <li><strong>96%</strong><span>completed successfully; 3% failed, 2% cancelled</span></li>
+      <li><strong>1,042</strong><span>agent sessions, spread across several model providers</span></li>
+      <li><strong>478</strong><span>research tasks, next to 176 build and fix tasks, 78 reviews and 207 creative and content tasks</span></li>
     </ul>
 
     <figure class="kader" style="margin-top:1.5rem">
       <img src="/images/mission-control-dashboard.webp" width="2000" height="894" loading="lazy"
-           alt="Mission Control overview of my agent organisation: running tasks, success rate over the last 24 hours, usage of the model subscriptions per provider, the orchestrator Max and thirteen specialist agents, each with its model, number of runs and success rate.">
-      <figcaption>Mission Control: live load, success rate, subscription usage per model provider, the orchestrator and the specialists. The interface is in Dutch.</figcaption>
+           alt="Mission Control overview of my agent organisation: running tasks, success rate over the last 24 hours, usage of the model subscriptions per provider, the assistant Max and thirteen specialist agents, each with its model, number of runs and success rate (screenshot from late November 2026).">
+      <figcaption>Mission Control: live load, success rate, subscription usage per model provider, the assistant and the specialists. Screenshot from late November 2026, when there were thirteen specialists. The interface is in Dutch.</figcaption>
     </figure>
 
     <div class="prose">
       <h3>The layers</h3>
       <ul>
-        <li><strong>Entry and orchestration.</strong> OpenClaw, an open-source agent platform, is the gateway. My orchestrator agent, Max, is reachable by chat, voice and a web console. Max plans, delegates and reports, but has no shell of its own: fixed, audited operations only.</li>
-        <li><strong>Specialist Runner.</strong> A service I built in Node.js with SQLite. It runs workflow templates (quick fix, bugfix, feature, project, research, creative), starts each step as a separate agent session in its own git worktree, and enforces the rules below in code.</li>
-        <li><strong>Thirteen specialist roles.</strong> Development and operations, documentation and content, research and business development, architecture, QA, security, UX and creative, a librarian that keeps the documentation true to the live systems, and five domain experts for methodology, macroeconomics and policy, statistics and causal inference, constitutional and European law, and public administration.</li>
+        <li><strong>Entry and assistant.</strong> OpenClaw, an open-source agent platform, is the gateway. My assistant, Max, is reachable by chat, voice and a web console. He answers everyday questions, runs home automation, reports status and starts a specialist when I ask. He has no shell and no write access of his own: fixed, audited operations only. Routing, monitoring, retries and notifications are plain code in the runner, not model calls. I can also call any specialist directly from my coding tools.</li>
+        <li><strong>Specialist Runner.</strong> A service I built in Node.js with SQLite. It runs workflow templates (quick fix, bugfix, feature, project, research, creative), starts each step as a separate agent session in its own git worktree, and enforces the rules below in code. A task has one specialist from start to finish; specialists do not delegate to each other.</li>
+        <li><strong>Seventeen specialist roles.</strong> Development and operations, documentation and content, SEO and website audit, research and business development, archive research, architecture, QA, security, UX and UI design, social posts and images, video and 3D, a curator that keeps the documentation true to the live systems, and five domain experts for methodology, macroeconomics and policy, statistics and causal inference, constitutional and European law, and public administration.</li>
         <li><strong>Shared knowledge.</strong> A versioned knowledge base about the infrastructure and the companies, with a searchable index. Agents read only what the task needs. When documentation and the live system disagree, the live system wins and the documentation is corrected.</li>
         <li><strong>Mission Control.</strong> A Next.js control and observability platform with more than sixty pages: live tasks and transcripts, run history, usage and cost per agent and per model, success rates, health checks and quality measurements.</li>
         <li><strong>Infrastructure.</strong> Self-hosted on a small cluster of ARM servers at home, with reverse proxy, DNS, private networking, monitoring, and nightly encrypted backups with a weekly second copy.</li>
@@ -68,8 +68,8 @@
       <h3>From task to production</h3>
       <ol>
         <li>A developer agent works on its own branch and must deliver tests that actually ran. Invented evidence counts as failure.</li>
-        <li>For features, a QA agent on a <em>different model</em> than the developer reviews the exact commit. Security-relevant changes also go to a security reviewer. Findings go back to the developer, at most two rounds.</li>
-        <li>Deployment is allowed only through server-side gates: task succeeded, branch unchanged since review, QA passed, repository on an allowlist.</li>
+        <li>When I ask for a review, a QA agent on a <em>different model</em> than the developer reviews the exact commit. Security-relevant changes can also go to a security reviewer. Findings go back to the developer, at most two rounds.</li>
+        <li>Deployment is allowed only through server-side gates: task succeeded, branch unchanged since any review, a review that ran has passed, repository on an allowlist.</li>
         <li>The runner merges and runs the fixed deploy command. If the deploy fails, it reverts the merge, redeploys and raises an alert.</li>
       </ol>
 
@@ -84,17 +84,17 @@
       <h3>Security and governance</h3>
       <ul>
         <li>Agents run under their own operating-system identity, separate from my administrator account. Child processes get an allowlisted environment without secrets.</li>
-        <li>Most specialists run in a confined file system: the whole disk read-only, only the task's working directory writable, credentials and environment files hidden, and their own process namespace. Without that confinement the run does not start.</li>
+        <li>Most specialists run in a confined file system: the whole disk read-only, only the task's working directory writable, credentials and environment files hidden, and their own process namespace. Their network access goes through a proxy with an allowlist per profile. Without that confinement the run does not start.</li>
         <li>Hard limits for every agent: no deleting persistent data or backups, no reboots, no changes to firewall, remote access, accounts or permissions, no spending outside existing subscriptions. Five kinds of action always need my explicit approval in the current conversation (<a href="/writing/agent-rights-model/">the rights model</a>).</li>
         <li>Policy files are write-protected at file-system level. Content an agent reads, such as a web page or another agent's output, is data and never grants rights.</li>
         <li>Every order has an audit trail. New commits get an automated security review every day and an automated test, lint and type check every evening.</li>
       </ul>
 
       <h3>Measuring and improving</h3>
-      <p>A weekly matrix compares every role across every provider: success rate, whether optional skills were actually used, and differences of thirty percentage points or more. A weekly retrospective by the orchestrator scans failed tasks and workarounds and turns them into updated instructions. Several of my <a href="/writing/">articles</a> come out of exactly these measurements.</p>
+      <p>A weekly matrix compares every role across every provider: success rate, whether optional skills were actually used, and differences of thirty percentage points or more. A weekly retrospective by the orchestrator scans failed tasks and workarounds and turns them into updated instructions. Several of my <a href="/writing/">articles</a> come out of exactly these measurements, such as <a href="/writing/one-agent-per-task/">why I run one specialist per task</a> and what measuring it cut from the context.</p>
 
       <h3>Limits</h3>
-      <p>This system is built for one owner. It has not been audited or certified externally. Some agents still share a runtime identity, so part of the isolation is file-system based rather than complete. I keep these limits in the documentation next to the measures that are in place, and I would design a multi-user enterprise version differently: roles, a proper approval flow and central identity instead of a chat message from me.</p>
+      <p>This system is built for one owner. It has not been audited or certified externally. The three developer agents run outside the sandbox because they need system tooling, so for them the control is the rights model and the audit trail, not confinement. The confined specialists share one runtime identity, so part of the isolation is file-system based rather than complete. I keep these limits in the documentation next to the measures that are in place, and I would design a multi-user enterprise version differently: roles, a proper approval flow and central identity instead of a chat message from me.</p>
     </div>
   </div></section>
 

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zeventien specialistische agents, één per taak | Jaap Harmsma</title>
+<meta name="description" content="Waarom mijn AI-organisatie één specialist per taak gebruikt en gewone software voor routering en rapportage, en wat meten daaruit aan context haalde.">
+<link rel="canonical" href="https://jaapharmsma.nl/writing/one-agent-per-task/nl/">
+<link rel="alternate" hreflang="en" href="https://jaapharmsma.nl/writing/one-agent-per-task/">
+<link rel="alternate" hreflang="nl" href="https://jaapharmsma.nl/writing/one-agent-per-task/nl/">
+<link rel="alternate" hreflang="x-default" href="https://jaapharmsma.nl/writing/one-agent-per-task/">
+<script>try{var t=localStorage.getItem("thema");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Zeventien specialistische agents, één per taak | Jaap Harmsma">
+<meta property="og:description" content="Waarom mijn AI-organisatie één specialist per taak gebruikt en gewone software voor routering en rapportage, en wat meten daaruit aan context haalde.">
+<meta property="og:url" content="https://jaapharmsma.nl/writing/one-agent-per-task/nl/">
+<meta property="og:image" content="https://jaapharmsma.nl/images/jaap-harmsma.webp">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://jaapharmsma.nl/images/jaap-harmsma.webp">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Zeventien specialistische agents, één per taak",
+  "datePublished": "2026-12-01",
+  "inLanguage": "nl",
+  "image": "https://jaapharmsma.nl/images/jaap-harmsma.webp",
+  "mainEntityOfPage": "https://jaapharmsma.nl/writing/one-agent-per-task/nl/",
+  "author": {
+    "@type": "Person",
+    "@id": "https://jaapharmsma.nl/#jaap",
+    "name": "Jaap Harmsma",
+    "url": "https://jaapharmsma.nl/"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Ga naar inhoud</a>
+<header class="nav"><div class="pagina nav-in">
+  <a class="brand" href="/"><img src="/images/jaap-harmsma.webp" alt="" width="40" height="40"><span>Jaap Harmsma</span></a>
+  <nav aria-label="Hoofdmenu" class="nav-links">
+    <a href="/projects/">Projects</a>
+    <a href="/writing/" aria-current="page">Writing</a>
+    <a href="/about/">About</a>
+    <button type="button" class="themaknop" id="themaknop" aria-label="Schakel naar donker thema" title="Schakel naar donker thema"><svg class="zon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke-linecap="round"/></svg><svg class="maan" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" stroke-linejoin="round"/></svg></button>
+  </nav>
+</div></header>
+<main id="main">
+  <div class="pagina paginakop">
+    <p class="taalkeuze" role="navigation" aria-label="Taal">
+      <a href="/writing/one-agent-per-task/" hreflang="en" lang="en">English</a>
+      <a href="/writing/one-agent-per-task/nl/" hreflang="nl" lang="nl" aria-current="page">Nederlands</a>
+    </p>
+    <p class="artikelkop">1 december 2026 &middot; <a href="/writing/">Alle artikelen</a></p>
+    <h1>Ik draai zeventien specialistische agents. Nooit meer dan één op een taak.</h1>
+    <p class="lead">Het aantal agents is de verkeerde maatstaf voor een AI-organisatie. Wat telt is hoeveel modelwerk er rond het eigenlijke werk zit.</p>
+  </div>
+  <div class="pagina twee">
+    <article class="prose">
+      <p>Ik heb zeventien specialistische agents: ontwikkeling, QA, security, onderzoek, ontwerp, documentatie en meer. Elke taak gaat naar precies één van hen, van begin tot eind. Ze delegeren niet aan elkaar, ze vergaderen niet en ze geven werk niet door. Dat is bewust. De afgelopen weken heb ik gemeten wat dat wel en niet kost.</p>
+
+      <h2>Waarom één agent per taak</h2>
+      <p>Samenwerking tussen agents is niet gratis. In Anthropics eigen cijfers gebruikte een multi-agent onderzoekssysteem ongeveer vijftien keer zoveel tokens als een chat, tegen ongeveer vier keer voor één agent, en zij schrijven dat dit alleen loont bij werk met hoge waarde. Een gecontroleerd onderzoek van Google Research, Google DeepMind en MIT, met 180 agentconfiguraties, vond dat coördinatie hielp bij taken die parallel kunnen lopen en opeenvolgende taken duidelijk slechter maakte.</p>
+      <p>Het meeste van mijn werk is opeenvolgend: één eigenaar, één repository, één vraag tegelijk. Dus houd ik één agent op de taak en zoek ik de verspilling elders.</p>
+
+      <h2>Waar het modelwerk bleef</h2>
+      <p>Als de agents alleen werken, verschuift de overhead naar wat eromheen zit. Ik heb drie plekken gemeten en aangepast.</p>
+      <ul>
+        <li><strong>Wekkers bij een afgeronde taak.</strong> Als een specialist klaar was, startte mijn runner een sessie van mijn assistent Max om de status te lezen. Dat gebeurde in 14 dagen 493 keer. In 398 daarvan (81%) was de taak geslaagd, door de eigen opleverchecks van de runner gekomen, zonder open vraag en zonder order of uitrol, en geen enkele leidde tot een vervolgactie. Elke wekker nam een context van 24.000 tot 33.000 tokens mee. De runner slaat die nu in code over en wekt Max alleen als er iets afwijkt: een mislukking, een afgekeurde review, een open vraag, een order of een uitrol.</li>
+        <li><strong>Max' vaste context.</strong> De prompt waarmee hij elk gesprek begint ging in twee dagen van 68.800 naar 41.200 tokens (40% minder). Ik haalde tools weg die hij in 14 dagen niet had gebruikt, instructies die niet meer klopten, en een set toolservers die hij voor chat niet nodig heeft. Hij houdt wat hij moet kunnen: vragen beantwoorden, huisautomatisering, status en op mijn verzoek een specialist starten.</li>
+        <li><strong>Skills.</strong> Ik liet mijn QA-agent met en zonder zijn optionele skills draaien op twee reviewoefeningen met ingebouwde fouten, drie en vijf runs per variant. Beide varianten vonden elke keer alle vier de fouten. Zonder skills gebruikte hij op de moeilijkere oefening ongeveer de helft van de invoertokens (mediaan 8.000 tegen 17.000), omdat hij minder bestanden las. Ik houd skills die kennis bevatten die een model niet kan hebben, zoals mijn eigen systemen, procedures en veiligheidsregels, en ik test de rest.</li>
+      </ul>
+
+      <h2>Wat er veranderde in mijn werkwijze</h2>
+      <p>Max zat vroeger tussen mij en elke specialist. Nu is hij een persoonlijke assistent, en doet de runner routering, bewaking, nieuwe pogingen en meldingen als gewone software. Als ik in mijn programmeertools werk, roep ik een specialist rechtstreeks aan met een klein opdrachtregelprogramma op de API van de runner, zodat een nieuwe sessie eerst geen code hoeft te lezen.</p>
+
+      <h2>Wat ik eruit haal</h2>
+      <p>Agents tellen meet wat makkelijk te showen is. De vraag die ik nu stel is hoeveel modelwerk een resultaat nodig heeft, en welk deel daarvan gewone software kan zijn. Routering, nieuwe pogingen en rapportage zijn software. Oordeelsvorming, onderzoek en code schrijven zijn waar een model nodig is. Een specialist moet zijn tokens besteden aan zijn specialisme.</p>
+
+      <h2>Grenzen</h2>
+      <p>Dit zijn cijfers uit één systeem met één eigenaar. De 81% betekent dat die wekkers geen vervolg hadden dat ik kon zien, niet dat ze niets deden, want ik kan niet in de sessies kijken. De skilltest dekt één agent, twee synthetische oefeningen en drie tot vijf runs per variant: een indicatie, geen resultaat. Tokentellingen bevatten gecachte reads, het zijn dus geen euro's. En de onderzoeken die ik noem meten opstellingen waarin agents samenwerken. De mijne doen dat niet, dus ze ondersteunen mijn richting zonder mijn ontwerp te bewijzen.</p>
+
+      <h2>Bronnen</h2>
+      <ul>
+        <li>Google Research, <a href="https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/">Towards a science of scaling agent systems</a> (januari 2026), en het artikel <a href="https://arxiv.org/abs/2512.08296">arXiv:2512.08296</a>. Versies van het artikel verschillen in hun cijfers, dus ik noem alleen de richting.</li>
+        <li>Anthropic, <a href="https://www.anthropic.com/engineering/multi-agent-research-system">How we built our multi-agent research system</a>.</li>
+        <li>Anthropic, <a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a>: begin eenvoudig en voeg alleen complexiteit toe als die aantoonbaar helpt.</li>
+        <li><a href="https://arxiv.org/abs/2603.15401">SWE-Skills-Bench</a> (preprint van maart 2026): een benchmark of skills softwareagents helpen, die meldt dat weinig skills dat doen. Versies verschillen in hun cijfers, dus ik noem er geen.</li>
+      </ul>
+
+      <p class="muted"><a href="/writing/">&larr; Alle artikelen</a></p>
+        </article>
+    <aside class="zij" aria-label="Over de auteur"><div class="card">
+      <img class="avatar" src="/images/jaap-harmsma.webp" alt="Jaap Harmsma" width="88" height="88">
+      <h3>Jaap Harmsma</h3>
+      <p>Technologieondernemer en architect van agentic AI. Ruim dertig jaar in de IT, waarvan twintig als CEO. Medeoprichter van Climate Cooperative. <a href="/about/">Meer over mij</a> (Engels)</p>
+      <ul>
+        <li><a href="https://github.com/jgharmsma">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/jaapharmsma/">LinkedIn</a></li>
+        <li><a href="https://x.com/Jaap_NL_">X</a></li>
+      </ul>
+    </div></aside>
+  </div>
+</main>
+<footer class="voet"><div class="pagina">
+  <span>&copy; 2026 Jaap Harmsma &middot; Anonieme statistieken, geen cookies</span>
+  <span>Co-founder of <a href="https://www.climate-cooperative.com">Climate Cooperative</a> &middot; <a href="https://github.com/jgharmsma">GitHub</a> &middot; <a href="https://www.linkedin.com/in/jaapharmsma/">LinkedIn</a> &middot; <a href="https://x.com/Jaap_NL_">X</a></span>
+</div></footer>
+<script src="/theme.js" defer></script>
+<script defer src="https://jaapharmsma.nl/u/script.js" data-website-id="cc03895e-2cc3-48fb-bf5f-f9ef7f3f057c" data-host-url="https://jaapharmsma.nl/u"></script>
+</body>
+</html>

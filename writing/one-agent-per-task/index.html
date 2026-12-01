@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seventeen specialist agents, one per task | Jaap Harmsma</title>
+<meta name="description" content="Why my AI organisation uses one specialist per task and plain software for routing and reporting, and what measuring it cut from the context.">
+<link rel="canonical" href="https://jaapharmsma.nl/writing/one-agent-per-task/">
+<link rel="alternate" hreflang="en" href="https://jaapharmsma.nl/writing/one-agent-per-task/">
+<link rel="alternate" hreflang="nl" href="https://jaapharmsma.nl/writing/one-agent-per-task/nl/">
+<link rel="alternate" hreflang="x-default" href="https://jaapharmsma.nl/writing/one-agent-per-task/">
+<script>try{var t=localStorage.getItem("thema");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}try{if(new URLSearchParams(location.search).get("lang")==="nl")location.replace("/writing/one-agent-per-task/nl/")}catch(e){}</script>
+<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en">
+<meta property="og:title" content="Seventeen specialist agents, one per task | Jaap Harmsma">
+<meta property="og:description" content="Why my AI organisation uses one specialist per task and plain software for routing and reporting, and what measuring it cut from the context.">
+<meta property="og:url" content="https://jaapharmsma.nl/writing/one-agent-per-task/">
+<meta property="og:image" content="https://jaapharmsma.nl/images/jaap-harmsma.webp">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://jaapharmsma.nl/images/jaap-harmsma.webp">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Seventeen specialist agents, one per task",
+  "datePublished": "2026-12-01",
+  "inLanguage": "en",
+  "image": "https://jaapharmsma.nl/images/jaap-harmsma.webp",
+  "mainEntityOfPage": "https://jaapharmsma.nl/writing/one-agent-per-task/",
+  "author": {
+    "@type": "Person",
+    "@id": "https://jaapharmsma.nl/#jaap",
+    "name": "Jaap Harmsma",
+    "url": "https://jaapharmsma.nl/"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="pagina nav-in">
+  <a class="brand" href="/"><img src="/images/jaap-harmsma.webp" alt="" width="40" height="40"><span>Jaap Harmsma</span></a>
+  <nav aria-label="Main" class="nav-links">
+    <a href="/projects/">Projects</a>
+    <a href="/writing/" aria-current="page">Writing</a>
+    <a href="/about/">About</a>
+    <button type="button" class="themaknop" id="themaknop" aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="zon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke-linecap="round"/></svg><svg class="maan" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" stroke-linejoin="round"/></svg></button>
+  </nav>
+</div></header>
+<main id="main">
+  <div class="pagina paginakop">
+    <p class="taalkeuze" role="navigation" aria-label="Language">
+      <a href="/writing/one-agent-per-task/" hreflang="en" lang="en" aria-current="page">English</a>
+      <a href="/writing/one-agent-per-task/nl/" hreflang="nl" lang="nl">Nederlands</a>
+    </p>
+    <p class="artikelkop">1 December 2026 &middot; <a href="/writing/">All writing</a></p>
+    <h1>I run seventeen specialist agents. Never more than one on a task.</h1>
+    <p class="lead">The number of agents is the wrong measure of an AI organisation. What counts is how much model work surrounds the work itself.</p>
+  </div>
+  <div class="pagina twee">
+    <article class="prose">
+      <p>I have seventeen specialist agents: development, QA, security, research, design, documentation and more. Every task goes to exactly one of them, from start to finish. They do not delegate to each other, they do not hold meetings and they do not pass work along. That is deliberate. Over the last weeks I measured what it does and does not cost.</p>
+
+      <h2>Why one agent per task</h2>
+      <p>Collaboration between agents is not free. In Anthropic's own numbers, a multi-agent research system used about fifteen times the tokens of a chat, against about four times for a single agent, and they write that this only pays off for high-value work. A controlled study by Google Research, Google DeepMind and MIT, covering 180 agent configurations, found that coordination helped on tasks that can run in parallel and made sequential tasks clearly worse.</p>
+      <p>Most of my work is sequential: one owner, one repository, one question at a time. So I keep one agent on the task and look for the waste elsewhere.</p>
+
+      <h2>Where the model work went</h2>
+      <p>When the agents work alone, the overhead moves to what surrounds them. I measured three places and changed them.</p>
+      <ul>
+        <li><strong>Completion wake-ups.</strong> When a specialist finished, my runner started a session of my assistant, Max, to read the status. That happened 493 times in 14 days. In 398 of them (81%) the task had succeeded, had passed the runner's own delivery check, had no open question and no order or deploy attached, and not one led to a follow-up action. Each wake-up carried a context of 24,000 to 33,000 tokens. The runner now skips those in code and wakes Max only when something is off: a failure, a failed review, an open question, an order or a deploy.</li>
+        <li><strong>Max's fixed context.</strong> The prompt he starts every conversation with went from 68,800 to 41,200 tokens (40% less) in two days. I removed tools he had not used in 14 days, instructions that were no longer true, and a set of tool servers he does not need for chat. He keeps what he is for: answering questions, home automation, status, and starting a specialist when I ask.</li>
+        <li><strong>Skills.</strong> I ran my QA agent with and without its optional skills on two review exercises with planted defects, three and five runs per variant. Both variants found all four defects every time. Without skills it used about half the input tokens on the harder exercise (a median of 8,000 against 17,000), because it read fewer files. I keep skills that hold knowledge a model cannot have, such as my own systems, procedures and safety rules, and I test the rest.</li>
+      </ul>
+
+      <h2>What changed in how I work</h2>
+      <p>Max used to sit between me and every specialist. Now he is a personal assistant, and the runner does routing, monitoring, retries and notifications as ordinary software. When I work in my coding tools, I call a specialist directly through a small command-line tool over the runner's API, so a new session does not have to read any code first.</p>
+
+      <h2>What I take from it</h2>
+      <p>Counting agents measures what is easy to show off. The question I ask now is how much model work a result needs, and which part of that could be ordinary software. Routing, retries and reporting are software. Judgement, research and writing code are where a model is needed. A specialist should spend its tokens on its specialism.</p>
+
+      <h2>Limits</h2>
+      <p>These are numbers from one system with one owner. The 81% means those wake-ups had no follow-up I could observe, not that they did nothing, because I cannot see inside the sessions. The skills test covers one agent, two synthetic exercises and three to five runs per variant, which is an indication, not a result. Token counts include cached reads, so they are not euros. And the studies I cite measure setups where agents collaborate. Mine do not, so they support my direction without proving my design.</p>
+
+      <h2>Sources</h2>
+      <ul>
+        <li>Google Research, <a href="https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/">Towards a science of scaling agent systems</a> (January 2026), and the paper <a href="https://arxiv.org/abs/2512.08296">arXiv:2512.08296</a>. Versions of the paper differ in their numbers, so I quote only the direction.</li>
+        <li>Anthropic, <a href="https://www.anthropic.com/engineering/multi-agent-research-system">How we built our multi-agent research system</a>.</li>
+        <li>Anthropic, <a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a>: start simple and add complexity only when it demonstrably helps.</li>
+        <li><a href="https://arxiv.org/abs/2603.15401">SWE-Skills-Bench</a> (March 2026 preprint): a benchmark on whether skills help software agents, which reports that few do. Versions differ in their numbers, so I quote none.</li>
+      </ul>
+
+      <p class="muted"><a href="/writing/">&larr; All writing</a></p>
+        </article>
+    <aside class="zij" aria-label="About the author"><div class="card">
+      <img class="avatar" src="/images/jaap-harmsma.webp" alt="Jaap Harmsma" width="88" height="88">
+      <h3>Jaap Harmsma</h3>
+      <p>Technology entrepreneur and agentic AI architect. Over thirty years in IT, twenty of them as CEO. Co-founder of Climate Cooperative. <a href="/about/">More about me</a></p>
+      <ul>
+        <li><a href="https://github.com/jgharmsma">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/jaapharmsma/">LinkedIn</a></li>
+        <li><a href="https://x.com/Jaap_NL_">X</a></li>
+      </ul>
+    </div></aside>
+  </div>
+</main>
+<footer class="voet"><div class="pagina">
+  <span>&copy; 2026 Jaap Harmsma &middot; Anonymous statistics, no cookies</span>
+  <span>Co-founder of <a href="https://www.climate-cooperative.com">Climate Cooperative</a> &middot; <a href="https://github.com/jgharmsma">GitHub</a> &middot; <a href="https://www.linkedin.com/in/jaapharmsma/">LinkedIn</a> &middot; <a href="https://x.com/Jaap_NL_">X</a></span>
+</div></footer>
+<script src="/theme.js" defer></script>
+<script defer src="https://jaapharmsma.nl/u/script.js" data-website-id="cc03895e-2cc3-48fb-bf5f-f9ef7f3f057c" data-host-url="https://jaapharmsma.nl/u"></script>
+</body>
+</html>
