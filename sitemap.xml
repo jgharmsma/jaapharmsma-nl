@@ -1,9 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://jaapharmsma.nl/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://jaapharmsma.nl/about/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jaapharmsma.nl/cv/</loc><lastmod>2026-12-04</lastmod></url>
+  <url>
+    <loc>https://jaapharmsma.nl/cv/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <image:image>
+      <image:loc>https://jaapharmsma.nl/images/jaap-harmsma.webp</image:loc>
+      <image:title>Jaap Harmsma</image:title>
+      <image:caption>Jaap Harmsma, bestuurder en ondernemer, co-founder van Climate Cooperative</image:caption>
+    </image:image>
+  </url>
   <url><loc>https://jaapharmsma.nl/projects/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://jaapharmsma.nl/writing/</loc><lastmod>2026-12-01</lastmod></url>
   <url>
