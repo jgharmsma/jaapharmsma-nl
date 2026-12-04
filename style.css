@@ -194,8 +194,10 @@ figure.kader figcaption { color: var(--subtle); font-size: .9rem; margin-top: .6
 
 /* CV: een pagina op scherm, en dezelfde pagina als A4-PDF (zie cv/jaap-harmsma-cv.pdf) */
 .cv-wrap { padding-bottom: 3rem; }
-.cv-sheet { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: .75rem; padding: 2.25rem 2.5rem; max-width: 56rem; margin: 0 auto; }
-.cv-kop { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; border-bottom: 2px solid var(--link); padding-bottom: .85rem; margin-bottom: 1.25rem; }
+.cv-sheet { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: .75rem; padding: 2.25rem 2.5rem; margin: 0; }
+.cv-kop { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; border-bottom: 2px solid var(--link); padding-bottom: .85rem; margin-bottom: 1.25rem; }
+.cv-id { display: flex; align-items: center; gap: 1.1rem; }
+.cv-foto { width: 5rem; height: 5rem; border-radius: 50%; object-fit: cover; border: 1px solid var(--card-border); flex: none; }
 .cv-naam { font-size: 2rem; margin: 0 0 .2rem; }
 .cv-rol { margin: 0; color: var(--subtle); font-size: .95rem; font-weight: 600; }
 .cv-contact { margin: 0; color: var(--muted); font-size: .85rem; text-align: right; line-height: 1.5; }
