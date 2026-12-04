@@ -10,6 +10,8 @@ Plain static HTML and one stylesheet. No build step and no framework. The only s
 |---|---|
 | `index.html` | Home page with `Person` structured data (JSON-LD) |
 | `about/`, `projects/`, `writing/` | Pages, one folder each for clean URLs |
+| `cv/index.html` | CV on one page (Dutch) |
+| `cv/jaap-harmsma-cv.pdf` | Downloadable A4 version of the CV, printed from `/cv/` (one page) |
 | `writing/<slug>/index.html` | English article (canonical URL), with `Article` structured data |
 | `writing/<slug>/nl/index.html` | Dutch translation of the same article (`hreflang` linked) |
 | `style.css` | Single stylesheet in the style of politiekcorrect.com, light and dark via `prefers-color-scheme` |
